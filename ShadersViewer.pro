@@ -11,9 +11,11 @@ INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
 
 SOURCES += \
     main.cpp \
+    myglwidget.cpp \
     widget.cpp
 
 HEADERS += \
+    myglwidget.h \
     widget.h
 
 FORMS += \

@@ -1,24 +1,28 @@
-#include "widget.h"
+
 
 #include <QApplication>
 
-#include <QPushButton>
+#include "widget.h"
 
-#include <glm/glm.hpp>
+#include <QSurfaceFormat>
 
-#include <QFrame>
 int main(int argc, char *argv[])
 
 {
 
-    QApplication a(argc, argv);
-    QFrame f(0,NULL);
-    QPushButton hello("Hello Qt", &f);
-    glm::vec3 v(1.0,1.0,1.0), w;
-    w=3.0f*v;
-    a.connect(&hello, SIGNAL(clicked()), &f, SLOT(close()));
-    hello.resize(100,30);
-    f.show();
+QApplication a(argc, argv);
+
+QSurfaceFormat f;
+
+f.setVersion(4,3);
+
+f.setProfile(QSurfaceFormat::CoreProfile);
+
+QSurfaceFormat::setDefaultFormat(f);
+
+Widget w;
+
+w.show();
 
 return a.exec();
 
