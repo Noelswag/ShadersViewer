@@ -6,6 +6,13 @@
 
 #include <QOpenGLWidget>
 
+#include <QOpenGLShaderProgram>
+
+#include <QFile>
+
+#include <glm/glm.hpp>
+
+
 class MyGLWidget : public QOpenGLWidget, QOpenGLFunctions_4_3_Core
 
 {
@@ -29,7 +36,9 @@ protected:
 private:
 
     void createBuffers();
+    void loadShaders();
     GLuint vertexLoc, VAO1;
+    QOpenGLShaderProgram *program;
 
 
 public slots:
