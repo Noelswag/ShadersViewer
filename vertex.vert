@@ -2,6 +2,10 @@
 in vec3 vertex;
 in vec3 color;
 out vec3 fcolor;
+//uniform float scalefactor;
+
+
+uniform vec2 size;
 
 
 void main(void)

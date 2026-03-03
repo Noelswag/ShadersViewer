@@ -38,11 +38,17 @@ private:
     void createBuffers();
     void loadShaders();
     GLuint vertexLoc, VAO1;
+    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc;
     QOpenGLShaderProgram *program;
 
 
 public slots:
     void changeToRed(int red = 50);
+    void changeMode1();
+    void changeMode2();
+    void changeMode3();
+    void changeMode4();
+
 
 
 };
