@@ -12,6 +12,11 @@
 
 #include <glm/glm.hpp>
 
+#include <iostream>
+
+#include <QKeyEvent>
+
+
 
 class MyGLWidget : public QOpenGLWidget, QOpenGLFunctions_4_3_Core
 
@@ -33,13 +38,22 @@ protected:
 
     void resizeGL(int width, int height);
 
+    virtual void keyPressEvent ( QKeyEvent * e );
+
+    //virtual void mousePressEvent (QMouseEvent * e);
+
+    virtual void mouseMoveEvent (QMouseEvent * e);
+
+
 private:
 
     void createBuffers();
     void loadShaders();
     GLuint vertexLoc, VAO1;
-    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc;
+    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc;
+    float halfW, halfH;
     QOpenGLShaderProgram *program;
+    glm::vec2 resolution;
 
 
 public slots:
@@ -48,6 +62,7 @@ public slots:
     void changeMode2();
     void changeMode3();
     void changeMode4();
+    void showState(int s);
 
 
 

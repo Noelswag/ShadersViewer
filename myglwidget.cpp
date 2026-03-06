@@ -18,6 +18,11 @@ void MyGLWidget::initializeGL()
     glClearColor(0.5, 0.7, 1.0, 1.0);
     loadShaders();
     createBuffers();
+
+    GLint vp[4];
+    glGetIntegerv(GL_VIEWPORT, vp);
+    //half = vp[2]/2.0;
+    //glUniform1f(halfLoc, half);
 }
 
 void MyGLWidget::paintGL()
@@ -65,8 +70,12 @@ void MyGLWidget::changeMode4()
 }
 void MyGLWidget::resizeGL(int width, int height)
 {
-    glm::vec2 resolution(width, height);
+    resolution=glm::vec2(width, height);
     glUniform2fv(resolutionLoc, 1, &resolution[0]);
+    halfW = width/2.0;
+    halfH = height/2.0;
+    glUniform1f(halfWLoc, halfW);
+    glUniform1f(halfHLoc, halfH);
 
 }
 
@@ -160,6 +169,57 @@ void MyGLWidget::loadShaders()
         //scaleLoc=glGetUniformLocation(program->programId(),"scalefactor");
         //glUniform1f(scaleLoc, 0.3);
         resolutionLoc=glGetUniformLocation(program->programId(),"resolution");
+        halfWLoc=glGetUniformLocation(program->programId(),"halfW");
+        halfHLoc=glGetUniformLocation(program->programId(),"halfH");
+
+
+
         modeLoc=glGetUniformLocation(program->programId(),"mode");
         glUniform1i(modeLoc,1);
+}
+
+void MyGLWidget::showState(int s)
+{
+    std::cout << "state:" << s << std::endl;
+}
+
+
+void MyGLWidget::keyPressEvent(QKeyEvent *e)
+{
+    makeCurrent();
+    switch(e->key())
+    {
+        case Qt::Key_A:
+        halfW--;
+        glUniform1f(halfWLoc, halfW);
+        break;
+
+        case Qt::Key_D:
+        halfW++;
+        glUniform1f(halfWLoc, halfW);
+        break;
+
+        case Qt::Key_W:
+        halfH++;
+        glUniform1f(halfHLoc, halfH);
+        break;
+
+        case Qt::Key_S:
+        halfH--;
+        glUniform1f(halfHLoc, halfH);
+        break;
+
+
+    }
+    update();
+}
+
+void MyGLWidget::mouseMoveEvent(QMouseEvent *e)
+{
+    makeCurrent();
+    halfW = e->x();
+    halfH = resolution.y - e->y();
+    glUniform1f(halfWLoc, halfW);
+    glUniform1f(halfHLoc, halfH);
+    update();
 }

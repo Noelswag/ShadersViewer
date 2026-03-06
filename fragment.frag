@@ -4,6 +4,9 @@ out vec4 FragColor;
 in vec3 fcolor;
 uniform vec2 resolution;
 
+uniform float halfW;
+uniform float halfH;
+
 uniform int mode;
 float x;
 float y;
@@ -12,10 +15,10 @@ float down;
 
 float smallest()
 {
-    if (left < down)
-        return left/5;
+    if (resolution.x < resolution.y)
+        return resolution.x/10;
     else
-        return down/5;
+        return resolution.y/10;
 }
 
 void splice()
@@ -85,8 +88,8 @@ void mode4()
 }
 void main(void)
 {
-    left = resolution.x/2;
-    down = resolution.y/2;
+    left = halfW;
+    down = halfH;
     x = gl_FragCoord.x;
     y = gl_FragCoord.y;
 
