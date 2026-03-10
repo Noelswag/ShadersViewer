@@ -48,6 +48,7 @@ protected:
 private:
 
     void createBuffers();
+    void createBuffers2();
     void loadShaders();
     GLuint vertexLoc, VAO1;
     GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc;
