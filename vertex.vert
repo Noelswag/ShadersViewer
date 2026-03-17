@@ -5,7 +5,7 @@ in vec3 color;
 //uniform float scalefactor;
 
 
-uniform vec2 size;
+//uniform vec2 size;
 
 
 void main(void)
