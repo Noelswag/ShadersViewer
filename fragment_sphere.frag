@@ -140,8 +140,8 @@ void main(void)
         vec3 lightPos = vec3 (1.0,1.0,1.0);
         vec3 diffuseColor = Diffuse(point, normal, diffuse, lightPos, lightColor);
 
-        vec3 specular = vec3(0.3, 0.3, 0,3);
-        float shininess = 32.0;
+        vec3 specular = vec3(0.5, 0.5, 0.5);
+        float shininess = 32;
         vec3 specularColor = Specular(point, normal, specular, shininess, r0, lightPos, lightColor);
 
         vec3 totalColor = ambientColor + diffuseColor + specularColor;
