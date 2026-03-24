@@ -19,6 +19,13 @@ void MyGLWidget::initializeGL()
     loadShaders();
     createBuffers2();
 
+    lightPosition = glm::vec3(0.0, 0.0, 0.0);
+    glUniform3fv(lightPosLoc, 1, &lightPosition[0]);
+    glUniform1f(shininessLoc,1);
+    lightColors = glm::vec3(1.0, 1.0, 1.0);
+    glUniform3fv(lightColorLoc, 1, &lightColors[0]);
+
+
 //    GLint vp[4];
 //    glGetIntegerv(GL_VIEWPORT, vp);
     //half = vp[2]/2.0;
@@ -68,6 +75,54 @@ void MyGLWidget::changeMode4()
     glUniform1i(modeLoc, 4);
     update();
 }
+
+void MyGLWidget::changeLightPos(int x)
+{
+    makeCurrent();
+    float xPos = (float)x;
+    lightPosition = glm::vec3(xPos, 0.0, 0.0);
+    glUniform3fv(lightPosLoc, 1, &lightPosition[0]);
+    //std::cout << "state:" << lightPosition.x << std::endl;
+    update();
+
+}
+
+void MyGLWidget::changeShininess(int x)
+{
+    makeCurrent();
+    float xShine = (float)x;
+    glUniform1f(shininessLoc, xShine);
+    update();
+
+}
+
+void MyGLWidget::changeLightR(int x)
+{
+    makeCurrent();
+    float r = (float)x/255.0;
+    lightColors = glm::vec3(r, lightColors.y, lightColors.z);
+    glUniform3fv(lightColorLoc, 1, &lightColors[0]);
+    update();
+}
+
+void MyGLWidget::changeLightG(int x)
+{
+    makeCurrent();
+    float g = (float)x/255.0;
+    lightColors = glm::vec3(lightColors.x, g, lightColors.z);
+    glUniform3fv(lightColorLoc, 1, &lightColors[0]);
+    update();
+}
+
+void MyGLWidget::changeLightB(int x)
+{
+    makeCurrent();
+    float b = (float)x/255.0;
+    lightColors = glm::vec3(lightColors.x, lightColors.y, b);
+    glUniform3fv(lightColorLoc, 1, &lightColors[0]);
+    update();
+}
+
 void MyGLWidget::resizeGL(int width, int height)
 {
     resolution=glm::vec2(width, height);
@@ -151,7 +206,7 @@ void MyGLWidget::createBuffers2()
 void MyGLWidget::loadShaders()
 {
     program=new QOpenGLShaderProgram(this);
-    if (!QFile::exists(":/fragment_sphere.frag")) {
+    if (!QFile::exists(":/fragment_sphere_Exam.frag")) {
 
     qCritical() << "ERROR: El fitxer :/fragment.frag no existeix als recursos!";
     return;
@@ -169,7 +224,7 @@ void MyGLWidget::loadShaders()
 
             }
 
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/fragment_sphere.frag")) {
+    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/fragment_sphere_Exam.frag")) {
 
     qCritical() << "Error en Fragment Shader:" << program->log();
 
@@ -188,6 +243,10 @@ void MyGLWidget::loadShaders()
         //scaleLoc=glGetUniformLocation(program->programId(),"scalefactor");
         //glUniform1f(scaleLoc, 0.3);
         resolutionLoc=glGetUniformLocation(program->programId(),"resolution");
+        lightPosLoc=glGetUniformLocation(program->programId(),"lightPos");
+        shininessLoc=glGetUniformLocation(program->programId(),"shininess");
+        lightColorLoc=glGetUniformLocation(program->programId(),"lightColor");
+
 //        halfWLoc=glGetUniformLocation(program->programId(),"halfW");
 //        halfHLoc=glGetUniformLocation(program->programId(),"halfH");
 

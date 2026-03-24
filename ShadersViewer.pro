@@ -37,4 +37,5 @@ RESOURCES += \
 DISTFILES += \
     fragment.frag \
     fragment_sphere.frag \
+    fragment_sphere_Exam.frag \
     vertex.vert

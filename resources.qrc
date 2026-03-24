@@ -3,5 +3,6 @@
         <file>fragment.frag</file>
         <file>vertex.vert</file>
         <file>fragment_sphere.frag</file>
+        <file>fragment_sphere_Exam.frag</file>
     </qresource>
 </RCC>

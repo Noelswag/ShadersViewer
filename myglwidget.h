@@ -51,10 +51,13 @@ private:
     void createBuffers2();
     void loadShaders();
     GLuint vertexLoc, VAO1;
-    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc;
+    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc, lightPosLoc, shininessLoc, lightColorLoc;
     float halfW, halfH;
     QOpenGLShaderProgram *program;
     glm::vec2 resolution;
+    glm::vec3 lightPosition;
+    glm::vec3 lightColors;
+
 
 
 public slots:
@@ -64,6 +67,11 @@ public slots:
     void changeMode3();
     void changeMode4();
     void showState(int s);
+    void changeLightPos(int x);
+    void changeShininess(int shininess);
+    void changeLightR(int R);
+    void changeLightG(int G);
+    void changeLightB(int B);
 
 
 
