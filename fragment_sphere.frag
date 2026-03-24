@@ -59,9 +59,9 @@ vec3 Diffuse(vec3 point, vec3 Normal, vec3 diffuse, vec3 lightPos, vec3 lightCol
 vec3 Specular(vec3 point, vec3 Normal, vec3 specular, float shininess, vec3 obs, vec3 lightPos, vec3 lightColor)
 {
     vec3 L = normalize(lightPos - point);
-    vec3 R = normalize(reflect(L,Normal));
+    vec3 R = normalize(reflect(-L,Normal));
     vec3 V = normalize(obs - point);
-    return specular * lightColor * pow(dot(R,V),shininess);
+    return specular * lightColor * pow(max(dot(R, V), 0.0), shininess);
 }
 
 
@@ -140,9 +140,8 @@ void main(void)
         vec3 lightPos = vec3 (1.0,1.0,1.0);
         vec3 diffuseColor = Diffuse(point, normal, diffuse, lightPos, lightColor);
 
-        vec3 specular = vec3(1.0,1.0,1.0);
-        float shininess = 5;
-
+        vec3 specular = vec3(0.3, 0.3, 0,3);
+        float shininess = 32.0;
         vec3 specularColor = Specular(point, normal, specular, shininess, r0, lightPos, lightColor);
 
         vec3 totalColor = ambientColor + diffuseColor + specularColor;
