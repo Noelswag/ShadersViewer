@@ -4,5 +4,7 @@
         <file>vertex.vert</file>
         <file>fragment_sphere.frag</file>
         <file>fragment_sphere_Exam.frag</file>
+        <file>model.frag</file>
+        <file>model.vert</file>
     </qresource>
 </RCC>

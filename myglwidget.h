@@ -12,9 +12,13 @@
 
 #include <glm/glm.hpp>
 
+#include <glm/gtc/matrix_transform.hpp>
+
 #include <iostream>
 
 #include <QKeyEvent>
+
+#include <model.h>
 
 
 
@@ -49,14 +53,18 @@ private:
 
     void createBuffers();
     void createBuffers2();
+    void createBuffers3();
     void loadShaders();
+    void modelTransform();
     GLuint vertexLoc, VAO1;
-    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc, lightPosLoc, shininessLoc, lightColorLoc;
+    GLuint colorLoc, scaleLoc, resolutionLoc, modeLoc, halfWLoc, halfHLoc, lightPosLoc, shininessLoc, lightColorLoc, TGLoc;
     float halfW, halfH;
     QOpenGLShaderProgram *program;
     glm::vec2 resolution;
     glm::vec3 lightPosition;
     glm::vec3 lightColors;
+
+    Model model;
 
 
 

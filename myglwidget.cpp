@@ -15,15 +15,17 @@ void MyGLWidget::initializeGL()
 
 {
     initializeOpenGLFunctions();
+    glEnable(GL_DEPTH_TEST);
     glClearColor(0.5, 0.7, 1.0, 1.0);
     loadShaders();
-    createBuffers2();
+    model.load("models/homer.obj");
+    createBuffers3();
 
-    lightPosition = glm::vec3(0.0, 0.0, 0.0);
-    glUniform3fv(lightPosLoc, 1, &lightPosition[0]);
-    glUniform1f(shininessLoc,1);
-    lightColors = glm::vec3(1.0, 1.0, 1.0);
-    glUniform3fv(lightColorLoc, 1, &lightColors[0]);
+    //lightPosition = glm::vec3(0.0, 0.0, 0.0);
+    //glUniform3fv(lightPosLoc, 1, &lightPosition[0]);
+    //glUniform1f(shininessLoc,1);
+    //lightColors = glm::vec3(1.0, 1.0, 1.0);
+    //glUniform3fv(lightColorLoc, 1, &lightColors[0]);
 
 
 //    GLint vp[4];
@@ -32,19 +34,29 @@ void MyGLWidget::initializeGL()
     //glUniform1f(halfLoc, half);
 }
 
+void MyGLWidget::modelTransform()
+{
+    glm::mat4 TG(1.0);
+    TG = glm::scale(TG, glm::vec3(0.1, 0.1, 0.1));
+    TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
+    TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(0.0,1.0,0.0));
+    glUniformMatrix4fv(TGLoc, 1, GL_FALSE, &TG[0][0]);
+}
+
 void MyGLWidget::paintGL()
 
 {
-    glClear (GL_COLOR_BUFFER_BIT);      // Clears the frame-buffer
+    glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);      // Clears the frame-buffer
     glBindVertexArray(VAO1);                        //1. Enable the VAO
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);   //2. Renders the VAO
-    glBindVertexArray(0);                                //3. Disable the VAO
+    modelTransform();
+    glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
+    glBindVertexArray(0);
 }
 
 void MyGLWidget::changeToRed(int red)
 {
     makeCurrent();
-    //glClearColor(float(red)/100.0f, 0, 0, 1.0);
+    glClearColor(float(red)/100.0f, 0, 0, 1.0);
     update();
 }
 
@@ -203,28 +215,53 @@ void MyGLWidget::createBuffers2()
 
 }
 
+void MyGLWidget::createBuffers3()
+{
+    // Creation of the Vertex Array Object (VAO)
+    glGenVertexArrays(1, &VAO1);   //1. Generate VAO
+    glBindVertexArray(VAO1);           //2. Bind VAO
+    // Creation of the VBO with vertices data
+    GLuint VBO[2];
+    glGenBuffers(2, VBO);             //3. Generate VBO
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);   //4. Activate the VBO
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_vertices(), GL_STATIC_DRAW); //5.Fill the VBO
+
+    // Activation of the attribute
+    glVertexAttribPointer(vertexLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
+    glEnableVertexAttribArray(vertexLoc);
+
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);   //4. Activate the VBO
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matdiff(), GL_STATIC_DRAW); //5.Fill the VBO
+
+    // Activation of the attribute
+    glVertexAttribPointer(colorLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
+    glEnableVertexAttribArray(colorLoc);
+
+    glBindVertexArray(0);
+}
+
 void MyGLWidget::loadShaders()
 {
     program=new QOpenGLShaderProgram(this);
-    if (!QFile::exists(":/fragment_sphere_Exam.frag")) {
+    if (!QFile::exists(":/model.frag")) {
 
     qCritical() << "ERROR: El fitxer :/fragment.frag no existeix als recursos!";
     return;
     }
 
-    if (!QFile::exists(":/vertex.vert")) {
+    if (!QFile::exists(":/model.vert")) {
 
     qCritical() << "ERROR: El fitxer :/vertex.vert no existeix als recursos!";
     return;
     }
 
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Vertex, ":/vertex.vert")) {
+    if (!program->addShaderFromSourceFile(QOpenGLShader::Vertex, ":/model.vert")) {
 
                 qCritical() << "Error en Vertex Shader:" << program->log();
 
             }
 
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/fragment_sphere_Exam.frag")) {
+    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/model.frag")) {
 
     qCritical() << "Error en Fragment Shader:" << program->log();
 
@@ -239,13 +276,14 @@ void MyGLWidget::loadShaders()
         program->bind();
 
         vertexLoc=glGetAttribLocation(program->programId(), "vertex");
-        //colorLoc=glGetAttribLocation(program->programId(),"color");
+        colorLoc=glGetAttribLocation(program->programId(),"color");
+        TGLoc=glGetUniformLocation(program->programId(), "TG");
         //scaleLoc=glGetUniformLocation(program->programId(),"scalefactor");
         //glUniform1f(scaleLoc, 0.3);
-        resolutionLoc=glGetUniformLocation(program->programId(),"resolution");
-        lightPosLoc=glGetUniformLocation(program->programId(),"lightPos");
-        shininessLoc=glGetUniformLocation(program->programId(),"shininess");
-        lightColorLoc=glGetUniformLocation(program->programId(),"lightColor");
+        //resolutionLoc=glGetUniformLocation(program->programId(),"resolution");
+        //lightPosLoc=glGetUniformLocation(program->programId(),"lightPos");
+        //shininessLoc=glGetUniformLocation(program->programId(),"shininess");
+        //lightColorLoc=glGetUniformLocation(program->programId(),"lightColor");
 
 //        halfWLoc=glGetUniformLocation(program->programId(),"halfW");
 //        halfHLoc=glGetUniformLocation(program->programId(),"halfH");

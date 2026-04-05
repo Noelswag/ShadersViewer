@@ -3,7 +3,7 @@ QT       += core gui
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++14
-INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
+INCLUDEPATH+=C:\Qt\Tools\glm
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -11,10 +11,12 @@ INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
 
 SOURCES += \
     main.cpp \
+    model.cpp \
     myglwidget.cpp \
     widget.cpp
 
 HEADERS += \
+    model.h \
     myglwidget.h \
     widget.h
 
@@ -38,4 +40,6 @@ DISTFILES += \
     fragment.frag \
     fragment_sphere.frag \
     fragment_sphere_Exam.frag \
+    model.frag \
+    model.vert \
     vertex.vert
