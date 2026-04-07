@@ -18,7 +18,7 @@ void MyGLWidget::initializeGL()
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.5, 0.7, 1.0, 1.0);
     loadShaders();
-    model.load("models/homer.obj");
+    model.load("models/HomerProves.obj");
     createBuffers3();
 
     //lightPosition = glm::vec3(0.0, 0.0, 0.0);
@@ -37,9 +37,9 @@ void MyGLWidget::initializeGL()
 void MyGLWidget::modelTransform()
 {
     glm::mat4 TG(1.0);
-    TG = glm::scale(TG, glm::vec3(0.1, 0.1, 0.1));
-    TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
-    TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(0.0,1.0,0.0));
+    //TG = glm::scale(TG, glm::vec3(0.1, 0.1, 0.1));
+    //TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
+    TG = glm::rotate(TG, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
     glUniformMatrix4fv(TGLoc, 1, GL_FALSE, &TG[0][0]);
 }
 
