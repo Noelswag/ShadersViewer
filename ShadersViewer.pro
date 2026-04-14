@@ -10,16 +10,20 @@ INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    camera.cpp \
     main.cpp \
     model.cpp \
     modelobj.cpp \
     myglwidget.cpp \
+    scene.cpp \
     widget.cpp
 
 HEADERS += \
+    camera.h \
     model.h \
     modelobj.h \
     myglwidget.h \
+    scene.h \
     widget.h
 
 FORMS += \
