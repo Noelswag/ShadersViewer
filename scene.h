@@ -3,16 +3,23 @@
 
 #include <QOpenGLFunctions_4_3_Core>
 #include <modelobj.h>
+#include <camera.h>
 
 class Scene : public QOpenGLFunctions_4_3_Core
 {
 public:
     Scene();
-    std::vector<ModelOBJ> models;
+    std::vector<ModelOBJ*> models;
 
     void
     init(),
-    addModel(ModelOBJ model);
+    update(),
+    render(),
+    moveCameraForward(float dist),
+    moveCameraUp(float dist),
+    rotateCamera(float angle),
+    addModel(ModelOBJ* model);
+    Camera camera;
 };
 
 #endif // SCENE_H
