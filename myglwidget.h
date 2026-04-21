@@ -20,6 +20,8 @@
 
 #include <model.h>
 
+#include <scene.h>
+
 
 
 class MyGLWidget : public QOpenGLWidget, QOpenGLFunctions_4_3_Core
@@ -65,7 +67,7 @@ private:
     glm::vec3 lightColors;
 
     Model model;
-
+    Scene scene;
 
 
 public slots:

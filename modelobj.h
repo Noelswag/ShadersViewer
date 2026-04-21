@@ -30,27 +30,34 @@ public:
     Model model;
 
     std::string
+    path,
     vertPath,
     fragPath;
 
     glm::vec3 AABB[2];
+
+    glm::mat4 TG, proj, view;
 
 
     void
     computeAABB(),
     createBuffers(),
     loadShaders(),
+    setProj(glm::mat4 proj),
+    setView(glm::mat4 view),
     init(std::string _vertPath, std::string _fragPath),
     render(),
     setTG(glm::mat4 TG);
 
-    QOpenGLShaderProgram *program;
+    QOpenGLShaderProgram program;
 
     GLuint
     VAO1,
     vertexLoc,
     colorLoc,
-    TGLoc;
+    TGLoc,
+    projLoc,
+    viewLoc;
 
 
 };

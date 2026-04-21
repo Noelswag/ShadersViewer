@@ -17,9 +17,12 @@ void MyGLWidget::initializeGL()
     initializeOpenGLFunctions();
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.5, 0.7, 1.0, 1.0);
-    loadShaders();
-    model.load("models/HomerProves.obj");
-    createBuffers3();
+    std::cout << "pre scene init" << std::endl;
+    scene.init();
+    std::cout << "post scene init" << std::endl;
+//    loadShaders();
+//    model.load("models/HomerProves.obj");
+//    createBuffers3();
 
     //lightPosition = glm::vec3(0.0, 0.0, 0.0);
     //glUniform3fv(lightPosLoc, 1, &lightPosition[0]);
@@ -46,11 +49,17 @@ void MyGLWidget::modelTransform()
 void MyGLWidget::paintGL()
 
 {
-    glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);      // Clears the frame-buffer
-    glBindVertexArray(VAO1);                        //1. Enable the VAO
-    modelTransform();
-    glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
-    glBindVertexArray(0);
+    glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    std::cout << "pre render" << std::endl;
+    scene.render();
+    std::cout << "post render" << std::endl;
+
+
+    // Clears the frame-buffer
+//    glBindVertexArray(VAO1);                        //1. Enable the VAO
+//    modelTransform();
+//    glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
+//    glBindVertexArray(0);
 }
 
 void MyGLWidget::changeToRed(int red)

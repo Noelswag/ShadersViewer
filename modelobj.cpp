@@ -1,9 +1,8 @@
 #include "modelobj.h"
 
-ModelOBJ::ModelOBJ(std::string path)
+ModelOBJ::ModelOBJ(std::string _path)
 {
-    model.load(path);
-    computeAABB();
+    path = _path;
 }
 
 void ModelOBJ::computeAABB()
@@ -25,7 +24,7 @@ void ModelOBJ::computeAABB()
         }
         if(model.vertices()[i] > AABB[1].x)
         {
-            AABB[0].x = model.vertices()[i];
+            AABB[1].x = model.vertices()[i];
         }
 
         if(model.vertices()[i+1] < AABB[0].y)
@@ -34,7 +33,7 @@ void ModelOBJ::computeAABB()
         }
         if(model.vertices()[i+1] > AABB[1].y)
         {
-            AABB[0].y = model.vertices()[i+1];
+            AABB[1].y = model.vertices()[i+1];
         }
 
         if(model.vertices()[i+2] < AABB[0].z)
@@ -43,14 +42,15 @@ void ModelOBJ::computeAABB()
         }
         if(model.vertices()[i+2] > AABB[1].z)
         {
-            AABB[0].z = model.vertices()[i+2];
+            AABB[1].z = model.vertices()[i+2];
         }
     }
 }
 
 void ModelOBJ::loadShaders()
 {
-    program = new QOpenGLShaderProgram();
+    std::cout << "entered loadshaders" << std::endl;
+    std::cout << "created program" << std::endl;
     if (!QFile::exists(fragPath.c_str()))
     {
         std::string errorMessage = "ERROR: El fitxer " + fragPath + " no existeix als recursos!";
@@ -66,31 +66,51 @@ void ModelOBJ::loadShaders()
         qCritical() << errorMessage.c_str();
         return;
     }
+    std::cout << "checked for shaders" << std::endl;
 
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Vertex, vertPath.c_str()))
+    if (!program.addShaderFromSourceFile(QOpenGLShader::Vertex, vertPath.c_str()))
     {
 
-        qCritical() << "Error en Vertex Shader:" << program->log();
+        qCritical() << "Error en Vertex Shader:" << program.log();
 
     }
+    std::cout << "added vertex shader" << std::endl;
 
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, fragPath.c_str()))
+    if (!program.addShaderFromSourceFile(QOpenGLShader::Fragment, fragPath.c_str()))
     {
-        qCritical() << "Error en Fragment Shader:" << program->log();
+        qCritical() << "Error en Fragment Shader:" << program.log();
     }
+    std::cout << "added fragment shader" << std::endl;
 
-    if (!program->link())
+    if (!program.link())
     {
 
-        qCritical() << "Error enllaçant el programa:" << program->log();
+        qCritical() << "Error enllaçant el programa:" << program.log();
 
     }
+    std::cout << "linked program" << std::endl;
 
-    program->bind();
 
-    vertexLoc=glGetAttribLocation(program->programId(), "vertex");
-    colorLoc=glGetAttribLocation(program->programId(),"color");
-    TGLoc=glGetUniformLocation(program->programId(), "TG");
+    program.bind();
+    std::cout << "bound program" << std::endl;
+
+    vertexLoc = program.attributeLocation("vertex");
+    std::cout << "added vertex attrib" << std::endl;
+
+    colorLoc = program.attributeLocation("color");
+    std::cout << "added color attrib" << std::endl;
+
+    TGLoc = program.uniformLocation("TG");
+    std::cout << "added TG Uniform" << std::endl;
+
+    projLoc = program.uniformLocation("Proj");
+    viewLoc = program.uniformLocation("View");
+
+    std::cout << "added proj and view uniforms" << std::endl;
+
+    program.release();
+    std::cout << "released program" << std::endl;
+
 
 
 
@@ -98,6 +118,7 @@ void ModelOBJ::loadShaders()
 
 void ModelOBJ::createBuffers()
 {
+
     // Creation of the Vertex Array Object (VAO)
     glGenVertexArrays(1, &VAO1);   //1. Generate VAO
     glBindVertexArray(VAO1);           //2. Bind VAO
@@ -123,19 +144,55 @@ void ModelOBJ::createBuffers()
 
 void ModelOBJ::init(std::string _vertPath, std::string _fragPath)
 {
+    model.load(path);
+    computeAABB();
     vertPath = _vertPath;
     fragPath = _fragPath;
+    std::cout << "added path" << std::endl;
+    loadShaders();
+    std::cout << "loaded shaders" << std::endl;
+    createBuffers();
+    std::cout << "created buffers" << std::endl;
+
+
 }
 
 void ModelOBJ::render()
 {
-    glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);      // Clears the frame-buffer
+    std::cout << "entering render" << std::endl;
+
+    program.bind();
+    std::cout << "bound program" << std::endl;
+
+    glUniformMatrix4fv(TGLoc, 1, GL_FALSE, &TG[0][0]);
+    std::cout << "declared tg" << std::endl;
+    glUniformMatrix4fv(projLoc, 1, GL_FALSE, &proj[0][0]);
+    std::cout << "declared proj" << std::endl;
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
+    std::cout << "declared view" << std::endl;
+
+
+
     glBindVertexArray(VAO1);                        //1. Enable the VAO
     glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
     glBindVertexArray(0);
+
+    program.release();
+
 }
 
-void ModelOBJ::setTG(glm::mat4 TG)
+void ModelOBJ::setTG(glm::mat4 _TG)
 {
-    glUniformMatrix4fv(TGLoc, 1, GL_FALSE, &TG[0][0]);
+    TG = _TG;
+}
+
+void ModelOBJ::setProj(glm::mat4 _proj)
+{
+    proj=_proj;
+
+}
+
+void ModelOBJ::setView(glm::mat4 _view)
+{
+    view=_view;
 }

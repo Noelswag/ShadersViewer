@@ -16,7 +16,8 @@ public:
     ra,
     l,
     r,
-    b;
+    b,
+    t;
     enum cameraType
     {
         PERSPECTIVE,
@@ -38,8 +39,12 @@ public:
     void
     moveForward(float dist),
     moveUp(float dist),
-    rotate(float angle),
+    rotateHorizontal(float angle),
+    rotateVertical(float angle),
     init(),
+    updatePerspective(),
+    updateOrthogonal(),
+    updateLookAt(),
     setType(cameraType _type);
 };
 

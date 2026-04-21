@@ -17,7 +17,8 @@ public:
     render(),
     moveCameraForward(float dist),
     moveCameraUp(float dist),
-    rotateCamera(float angle),
+    rotateCameraHorizontal(float angle),
+    rotateCameraVertical(float angle),
     addModel(ModelOBJ* model);
     Camera camera;
 };
