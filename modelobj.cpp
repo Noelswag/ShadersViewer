@@ -118,19 +118,28 @@ void ModelOBJ::loadShaders()
 
 void ModelOBJ::createBuffers()
 {
+    std::cout << "entered createBuffers" << std::endl;
 
     // Creation of the Vertex Array Object (VAO)
     glGenVertexArrays(1, &VAO1);   //1. Generate VAO
+    std::cout << "Generated VAO" << std::endl;
+
     glBindVertexArray(VAO1);           //2. Bind VAO
+    std::cout << "Bound VAO" << std::endl;
+
     // Creation of the VBO with vertices data
     GLuint VBO[2];
     glGenBuffers(2, VBO);             //3. Generate VBO
+    std::cout << "Generated VBO" << std::endl;
     glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);   //4. Activate the VBO
+    std::cout << "Activated VBO" << std::endl;
     glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_vertices(), GL_STATIC_DRAW); //5.Fill the VBO
+    std::cout << "Filled VBO" << std::endl;
 
     // Activation of the attribute
     glVertexAttribPointer(vertexLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
     glEnableVertexAttribArray(vertexLoc);
+    std::cout << "Activated Vertex Attribute" << std::endl;
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);   //4. Activate the VBO
     glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matdiff(), GL_STATIC_DRAW); //5.Fill the VBO
@@ -138,12 +147,16 @@ void ModelOBJ::createBuffers()
     // Activation of the attribute
     glVertexAttribPointer(colorLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
     glEnableVertexAttribArray(colorLoc);
+    std::cout << "Activated Color Attribute" << std::endl;
+
 
     glBindVertexArray(0);
 }
 
 void ModelOBJ::init(std::string _vertPath, std::string _fragPath)
 {
+    initializeOpenGLFunctions();
+    std::cout << "initialized opengl functions for modelobj" << std::endl;
     model.load(path);
     computeAABB();
     vertPath = _vertPath;

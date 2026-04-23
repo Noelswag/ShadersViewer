@@ -11,8 +11,9 @@ void Camera::init()
     fov = 90;
     zNear = 0.1;
     zFar = 1000;
-    obs = glm::vec3(0,0,0);
+    obs = glm::vec3(0,0,-3);
     vrp = glm::vec3(0,0,1);
+    ra = 1;
     l = -1;
     r = 1;
     b = -1;
@@ -61,7 +62,7 @@ void Camera::moveUp(float dist)
 
 void Camera::updatePerspective()
 {
-    proj = glm::perspective(fov, ra, zNear, zFar);
+    proj = glm::perspective(glm::radians(fov), ra, zNear, zFar);
 }
 
 void Camera::updateOrthogonal()
