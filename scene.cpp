@@ -9,8 +9,10 @@ void Scene::init()
 {
     std::cout << "entering init" << std::endl;
     ModelOBJ* test = new ModelOBJ("models/HomerProves.obj");
+    ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
     std::cout << "created model" << std::endl;
     test->init(":/model.vert", ":/model.frag");
+    test2->init(":/model.vert", ":/model.frag");
     std::cout << "initiated model" << std::endl;
     glm::mat4 TG(1.0);
     TG = glm::translate(TG, glm::vec3(0.0, 0.0, 1.0));
@@ -18,8 +20,15 @@ void Scene::init()
     TG = glm::scale(TG, glm::vec3(1, 1, 1));
     std::cout << "created TG for the model" << std::endl;
     test->setTG(TG);
+    glm::mat4 TG2(1.0);
+    TG2 = glm::translate(TG2, glm::vec3(0.0, 0.0, 1.0));
+    TG2 = glm::rotate(TG2, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+    TG2 = glm::scale(TG2, glm::vec3(1, 1, 1));
+    test2->setTG(TG2);
+
     std::cout << "set TG to the model" << std::endl;
     addModel(test);
+    addModel(test2);
     std::cout << "Added model to the list" << std::endl;
     camera.init(glm::vec3(0,0,0), glm::vec3(0,0,1), 90, 1);
     std::cout << "Initiated Camera" << std::endl;

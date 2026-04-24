@@ -27,7 +27,8 @@ HEADERS += \
     widget.h
 
 FORMS += \
-    widget.ui
+    widget.ui \
+    widget_Launcher.ui
 
 TRANSLATIONS += \
     ShadersViewer_en_GB.ts
