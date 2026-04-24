@@ -28,6 +28,7 @@ public:
     glm::vec3
     obs,
     vrp,
+    initialvrp,
     upVector;
 
     glm::mat4
@@ -41,7 +42,9 @@ public:
     moveUp(float dist),
     rotateHorizontal(float angle),
     rotateVertical(float angle),
-    init(),
+    orbit(float angle),
+    init(glm::vec3 _obs, glm::vec3 _vrp, float _fov, float _ra),
+    setAspectRatio(float _ra),
     updatePerspective(),
     updateOrthogonal(),
     updateLookAt(),

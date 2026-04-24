@@ -148,6 +148,8 @@ void MyGLWidget::resizeGL(int width, int height)
 {
     resolution=glm::vec2(width, height);
     glUniform2fv(resolutionLoc, 1, &resolution[0]);
+    float ra = (float)width/(float)height;
+    scene.setCameraAspectRatio(ra);
 //    halfW = width/2.0;
 //    halfH = height/2.0;
 //    glUniform1f(halfWLoc, halfW);
@@ -316,22 +318,19 @@ void MyGLWidget::keyPressEvent(QKeyEvent *e)
     {
         case Qt::Key_A:
         halfW--;
-        glUniform1f(halfWLoc, halfW);
+        scene.orbitCamera(-45);
         break;
 
         case Qt::Key_D:
-        halfW++;
-        glUniform1f(halfWLoc, halfW);
+        scene.orbitCamera(45);
         break;
 
         case Qt::Key_W:
-        halfH++;
-        glUniform1f(halfHLoc, halfH);
+        scene.moveCameraForward(0.1);
         break;
 
         case Qt::Key_S:
-        halfH--;
-        glUniform1f(halfHLoc, halfH);
+        scene.moveCameraForward(-0.1);
         break;
 
 

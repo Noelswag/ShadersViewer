@@ -15,13 +15,13 @@ void Scene::init()
     glm::mat4 TG(1.0);
     TG = glm::translate(TG, glm::vec3(0.0, 0.0, 1.0));
     TG = glm::rotate(TG, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
-    TG = glm::scale(TG, glm::vec3(0.1, 0.1, 0.1));
+    TG = glm::scale(TG, glm::vec3(1, 1, 1));
     std::cout << "created TG for the model" << std::endl;
     test->setTG(TG);
     std::cout << "set TG to the model" << std::endl;
     addModel(test);
     std::cout << "Added model to the list" << std::endl;
-    camera.init();
+    camera.init(glm::vec3(0,0,0), glm::vec3(0,0,1), 90, 1);
     std::cout << "Initiated Camera" << std::endl;
     camera.setType(camera.cameraType::PERSPECTIVE);
     std::cout << "Set Camera type" << std::endl;
@@ -44,6 +44,11 @@ void Scene::moveCameraUp(float dist)
 void Scene::rotateCameraHorizontal(float angle)
 {
     camera.rotateHorizontal(angle);
+}
+
+void Scene::orbitCamera(float angle)
+{
+    camera.orbit(angle);
 }
 
 void Scene::rotateCameraVertical(float angle)
@@ -75,4 +80,9 @@ void Scene::render()
 void Scene::update()
 {
 
+}
+
+void Scene::setCameraAspectRatio(float ra)
+{
+    camera.setAspectRatio(ra);
 }

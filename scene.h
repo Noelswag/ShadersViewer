@@ -11,6 +11,8 @@ public:
     Scene();
     std::vector<ModelOBJ*> models;
 
+
+
     void
     init(),
     update(),
@@ -19,7 +21,9 @@ public:
     moveCameraUp(float dist),
     rotateCameraHorizontal(float angle),
     rotateCameraVertical(float angle),
-    addModel(ModelOBJ* model);
+    orbitCamera(float angle),
+    addModel(ModelOBJ* model),
+    setCameraAspectRatio(float ra);
     Camera camera;
 };
 
