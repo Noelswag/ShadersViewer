@@ -209,3 +209,30 @@ void ModelOBJ::setView(glm::mat4 _view)
 {
     view=_view;
 }
+
+glm::vec3 ModelOBJ::findCenter()
+{
+    computeAABB();
+    glm::vec3 center;
+    center.x = (AABB[0].x + AABB[1].x)/2;
+    center.y = (AABB[0].y + AABB[1].y)/2;
+    center.z = (AABB[0].z + AABB[1].z)/2;
+    std::cout << "center: (" << center.x << ", " << center.y << ", " << center. z<< ")" << std::endl;
+    return center;
+
+}
+
+glm::vec3 ModelOBJ::findBase()
+{
+    computeAABB();
+    glm::vec3 base;
+    base.x = (AABB[0].x + AABB[1].x)/2;
+    base.y = AABB[0].y;
+    base.z = (AABB[0].z + AABB[1].z)/2;
+    return base;
+}
+
+float ModelOBJ::findRadius()
+{
+    return glm::distance(AABB[0], AABB[1])/2;
+}

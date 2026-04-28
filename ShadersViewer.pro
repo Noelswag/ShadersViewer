@@ -11,6 +11,7 @@ INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
 
 SOURCES += \
     camera.cpp \
+    launcher.cpp \
     main.cpp \
     model.cpp \
     modelobj.cpp \
@@ -20,6 +21,7 @@ SOURCES += \
 
 HEADERS += \
     camera.h \
+    launcher.h \
     model.h \
     modelobj.h \
     myglwidget.h \

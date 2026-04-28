@@ -4,6 +4,8 @@
 
 #include "widget.h"
 
+#include "launcher.h"
+
 #include <QSurfaceFormat>
 
 int main(int argc, char *argv[])
@@ -22,7 +24,9 @@ QSurfaceFormat::setDefaultFormat(f);
 
 Widget w;
 
-w.show();
+Launcher l;
+
+l.show();
 
 return a.exec();
 

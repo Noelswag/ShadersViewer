@@ -8,29 +8,52 @@ Scene::Scene()
 void Scene::init()
 {
     std::cout << "entering init" << std::endl;
-    ModelOBJ* test = new ModelOBJ("models/HomerProves.obj");
-    ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
+    ModelOBJ* test = new ModelOBJ("models/Patricio.obj");
+    //ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
     std::cout << "created model" << std::endl;
     test->init(":/model.vert", ":/model.frag");
-    test2->init(":/model.vert", ":/model.frag");
+    //test2->init(":/model.vert", ":/model.frag");
     std::cout << "initiated model" << std::endl;
+
     glm::mat4 TG(1.0);
-    TG = glm::translate(TG, glm::vec3(0.0, 0.0, 1.0));
-    TG = glm::rotate(TG, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+    TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
+    //TG = glm::rotate(TG, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
     TG = glm::scale(TG, glm::vec3(1, 1, 1));
+    TG = glm::translate(TG, -test->findCenter());
+
     std::cout << "created TG for the model" << std::endl;
     test->setTG(TG);
-    glm::mat4 TG2(1.0);
-    TG2 = glm::translate(TG2, glm::vec3(0.0, 0.0, 1.0));
-    TG2 = glm::rotate(TG2, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
-    TG2 = glm::scale(TG2, glm::vec3(1, 1, 1));
-    test2->setTG(TG2);
+
+
 
     std::cout << "set TG to the model" << std::endl;
+
+//    glm::mat4 TG2(1.0);
+//    TG2 = glm::translate(TG2, glm::vec3(0.0, 0.0, -3.0));
+//    TG2 = glm::rotate(TG2, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+//    TG2 = glm::scale(TG2, glm::vec3(1, 1, 1));
+//    TG2 = glm::translate(TG2, -test2->findCenter());
+//    test2->setTG(TG2);
+
+
     addModel(test);
-    addModel(test2);
+    //addModel(test2);
     std::cout << "Added model to the list" << std::endl;
-    camera.init(glm::vec3(0,0,0), glm::vec3(0,0,1), 90, 1);
+
+    float radius = test->findRadius();
+    std::cout << "radius: " << radius << std::endl;
+
+    glm::vec3 obs = glm::vec3(0,0, radius + 4);
+    std::cout << "OBS: (" << obs.x << ", " << obs.y << ", " << obs. z<< ")" << std::endl;
+    glm::vec3 vrp = glm::vec3(0,0,0);
+    std::cout << "VRP: (" << vrp.x << ", " << vrp.y << ", " << vrp. z<< ")" << std::endl;
+
+    float distance = glm::distance(obs, vrp);
+    std::cout << "Distance: " << distance << std::endl;
+    float fov = 2 * glm::degrees(glm::asin(radius/distance));
+    std::cout << "FOV: " << fov << std::endl;
+
+    camera.init(obs, vrp, fov, 1);
     std::cout << "Initiated Camera" << std::endl;
     camera.setType(camera.cameraType::PERSPECTIVE);
     std::cout << "Set Camera type" << std::endl;

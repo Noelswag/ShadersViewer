@@ -34,9 +34,13 @@ public:
     vertPath,
     fragPath;
 
-    glm::vec3 AABB[2];
+    glm::vec3 AABB[2],
+    findCenter(),
+    findBase();
 
     glm::mat4 TG, proj, view;
+
+    float findRadius();
 
 
     void
