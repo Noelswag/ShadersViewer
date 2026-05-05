@@ -71,9 +71,26 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>pushButton_4</sender>
+   <signal>clicked()</signal>
+   <receiver>Launcher</receiver>
+   <slot>openSceneViewer()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>256</x>
+     <y>451</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>278</x>
+     <y>401</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
   <slot>openModelViewer()</slot>
   <slot>openSphereViewer()</slot>
+  <slot>openSceneViewer()</slot>
  </slots>
 </ui>

@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <widget_Sphere.h>
 #include <widget_Model.h>
+#include <widget_Scene.h>
 
 
 QT_BEGIN_NAMESPACE
@@ -22,10 +23,12 @@ private:
     Ui::Launcher *ui;
     WidgetSphere s;
     WidgetModel m;
+    WidgetScene sc;
 
 public slots:
     void openSphereViewer();
     void openModelViewer();
+    void openSceneViewer();
 };
 
 #endif // WIDGET_LAUNCHER_H

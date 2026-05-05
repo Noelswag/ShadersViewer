@@ -1,5 +1,5 @@
-#ifndef MODELOBJ_H
-#define MODELOBJ_H
+#ifndef MODELRESOURCE_H
+#define MODELRESOURCE_H
 
 
 
@@ -22,10 +22,10 @@
 #include <model.h>
 
 
-class ModelOBJ : public QOpenGLFunctions_4_3_Core
+class ModelResource : public QOpenGLFunctions_4_3_Core
 {
 public:
-    ModelOBJ(std::string path);
+    ModelResource(std::string path);
 
     Model model;
 
@@ -38,7 +38,7 @@ public:
     findCenter(),
     findBase();
 
-    glm::mat4 TG, proj, view;
+    glm::mat4 proj, view;
 
     float findRadius();
 
@@ -50,8 +50,7 @@ public:
     setProj(glm::mat4 proj),
     setView(glm::mat4 view),
     init(std::string _vertPath, std::string _fragPath),
-    render(),
-    setTG(glm::mat4 TG);
+    render(glm::mat4 TG);
 
     QOpenGLShaderProgram program;
 
@@ -66,4 +65,4 @@ public:
 
 };
 
-#endif // MODELOBJ_H
+#endif // MODELRESOURCE_H

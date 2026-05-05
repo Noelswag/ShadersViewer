@@ -1,11 +1,11 @@
-#include "modelobj.h"
+#include "modelresource.h"
 
-ModelOBJ::ModelOBJ(std::string _path)
+ModelResource::ModelResource(std::string _path)
 {
     path = _path;
 }
 
-void ModelOBJ::computeAABB()
+void ModelResource::computeAABB()
 {
     //start by finding max x
     AABB[0].x = model.vertices()[0];
@@ -47,7 +47,7 @@ void ModelOBJ::computeAABB()
     }
 }
 
-void ModelOBJ::loadShaders()
+void ModelResource::loadShaders()
 {
     std::cout << "entered loadshaders" << std::endl;
     std::cout << "created program" << std::endl;
@@ -116,7 +116,7 @@ void ModelOBJ::loadShaders()
 
 }
 
-void ModelOBJ::createBuffers()
+void ModelResource::createBuffers()
 {
     std::cout << "entered createBuffers" << std::endl;
 
@@ -153,7 +153,7 @@ void ModelOBJ::createBuffers()
     glBindVertexArray(0);
 }
 
-void ModelOBJ::init(std::string _vertPath, std::string _fragPath)
+void ModelResource::init(std::string _vertPath, std::string _fragPath)
 {
     initializeOpenGLFunctions();
     std::cout << "initialized opengl functions for modelobj" << std::endl;
@@ -170,7 +170,7 @@ void ModelOBJ::init(std::string _vertPath, std::string _fragPath)
 
 }
 
-void ModelOBJ::render()
+void ModelResource::render(glm::mat4 TG)
 {
     std::cout << "entering render" << std::endl;
 
@@ -194,23 +194,18 @@ void ModelOBJ::render()
 
 }
 
-void ModelOBJ::setTG(glm::mat4 _TG)
-{
-    TG = _TG;
-}
-
-void ModelOBJ::setProj(glm::mat4 _proj)
+void ModelResource::setProj(glm::mat4 _proj)
 {
     proj=_proj;
 
 }
 
-void ModelOBJ::setView(glm::mat4 _view)
+void ModelResource::setView(glm::mat4 _view)
 {
     view=_view;
 }
 
-glm::vec3 ModelOBJ::findCenter()
+glm::vec3 ModelResource::findCenter()
 {
     computeAABB();
     glm::vec3 center;
@@ -222,7 +217,7 @@ glm::vec3 ModelOBJ::findCenter()
 
 }
 
-glm::vec3 ModelOBJ::findBase()
+glm::vec3 ModelResource::findBase()
 {
     computeAABB();
     glm::vec3 base;
@@ -232,7 +227,7 @@ glm::vec3 ModelOBJ::findBase()
     return base;
 }
 
-float ModelOBJ::findRadius()
+float ModelResource::findRadius()
 {
     return glm::distance(AABB[0], AABB[1])/2;
 }

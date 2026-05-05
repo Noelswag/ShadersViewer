@@ -11,7 +11,7 @@ void Scene::init(bool scene)
     if(!scene)
     {
         std::cout << "entering init" << std::endl;
-        ModelOBJ* test = new ModelOBJ("models/Patricio.obj");
+        ModelResource* test = new ModelResource("models/Patricio.obj");
         //ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
         std::cout << "created model" << std::endl;
         test->init(":/model.vert", ":/model.frag");
@@ -25,7 +25,9 @@ void Scene::init(bool scene)
         TG = glm::translate(TG, -test->findCenter());
 
         std::cout << "created TG for the model" << std::endl;
-        test->setTG(TG);
+        ModelInstance* testInstance = new ModelInstance();
+        testInstance->setResource(test);
+        testInstance->setTG(TG);
 
 
 
@@ -39,7 +41,7 @@ void Scene::init(bool scene)
     //    test2->setTG(TG2);
 
 
-        addModel(test);
+        addModel(testInstance);
         //addModel(test2);
         std::cout << "Added model to the list" << std::endl;
 
@@ -66,7 +68,7 @@ void Scene::init(bool scene)
         //implement how the scene would work
     }
 }
-void Scene::addModel(ModelOBJ* model)
+void Scene::addModel(ModelInstance* model)
 {
     models.push_back(model);
 }
@@ -105,11 +107,11 @@ void Scene::render()
     glm::mat4 view = camera.getViewMatrix();
     std::cout << "obtained view matrix" << std::endl;
 
-    for(ModelOBJ* i : models)
+    for(ModelInstance* i : models)
     {
-        i->setProj(proj);
+        i->getResource()->setProj(proj);
         std::cout << "set project matrix" << std::endl;
-        i->setView(view);
+        i->getResource()->setView(view);
         std::cout << "set view matrix" << std::endl;
         i->render();
         std::cout << "rendered item" << std::endl;

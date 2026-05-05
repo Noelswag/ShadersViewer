@@ -22,3 +22,8 @@ void Launcher::openModelViewer()
 {
     m.show();
 }
+
+void Launcher::openSceneViewer()
+{
+    sc.show();
+}

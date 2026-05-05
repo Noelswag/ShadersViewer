@@ -2,14 +2,14 @@
 #define SCENE_H
 
 #include <QOpenGLFunctions_4_3_Core>
-#include <modelobj.h>
+#include <modelinstance.h>
 #include <camera.h>
 
 class Scene : public QOpenGLFunctions_4_3_Core
 {
 public:
     Scene();
-    std::vector<ModelOBJ*> models;
+    std::vector<ModelInstance*> models;
 
 
 
@@ -22,7 +22,7 @@ public:
     rotateCameraHorizontal(float angle),
     rotateCameraVertical(float angle),
     orbitCamera(float angle),
-    addModel(ModelOBJ* model),
+    addModel(ModelInstance* model),
     setCameraAspectRatio(float ra);
     Camera camera;
 };

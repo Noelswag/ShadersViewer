@@ -13,28 +13,33 @@ SOURCES += \
     camera.cpp \
     main.cpp \
     model.cpp \
-    modelobj.cpp \
+    modelinstance.cpp \
+    modelresource.cpp \
     myglwidgetmodel.cpp \
     myglwidgetspheres.cpp \
     scene.cpp \
     widget_Launcher.cpp \
     widget_Model.cpp \
+    widget_Scene.cpp \
     widget_Sphere.cpp
 
 HEADERS += \
     camera.h \
     model.h \
-    modelobj.h \
+    modelinstance.h \
+    modelresource.h \
     myglwidgetmodel.h \
     myglwidgetspheres.h \
     scene.h \
     widget_Launcher.h \
     widget_Model.h \
+    widget_Scene.h \
     widget_Sphere.h
 
 FORMS += \
     widget_Launcher.ui \
     widget_Model.ui \
+    widget_Scene.ui \
     widget_Sphere.ui
 
 # Default rules for deployment.
