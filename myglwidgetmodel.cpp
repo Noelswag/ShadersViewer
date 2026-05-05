@@ -1,17 +1,17 @@
-#include "myglwidget.h"
-MyGLWidget::MyGLWidget(QWidget* parent):QOpenGLWidget(parent)
+#include "myglwidgetmodel.h"
+MyGLWidgetModel::MyGLWidgetModel(QWidget* parent):QOpenGLWidget(parent)
 
 {
 
 }
 
-MyGLWidget::~MyGLWidget()
+MyGLWidgetModel::~MyGLWidgetModel()
 
 {
 
 }
 
-void MyGLWidget::initializeGL()
+void MyGLWidgetModel::initializeGL()
 
 {
     initializeOpenGLFunctions();
@@ -37,7 +37,7 @@ void MyGLWidget::initializeGL()
     //glUniform1f(halfLoc, half);
 }
 
-void MyGLWidget::modelTransform()
+void MyGLWidgetModel::modelTransform()
 {
     glm::mat4 TG(1.0);
     //TG = glm::scale(TG, glm::vec3(0.1, 0.1, 0.1));
@@ -46,7 +46,7 @@ void MyGLWidget::modelTransform()
     glUniformMatrix4fv(TGLoc, 1, GL_FALSE, &TG[0][0]);
 }
 
-void MyGLWidget::paintGL()
+void MyGLWidgetModel::paintGL()
 
 {
     glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -62,42 +62,42 @@ void MyGLWidget::paintGL()
 //    glBindVertexArray(0);
 }
 
-void MyGLWidget::changeToRed(int red)
+void MyGLWidgetModel::changeToRed(int red)
 {
     makeCurrent();
     glClearColor(float(red)/100.0f, 0, 0, 1.0);
     update();
 }
 
-void MyGLWidget::changeMode1()
+void MyGLWidgetModel::changeMode1()
 {
     makeCurrent();
     glUniform1i(modeLoc, 1);
     update();
 }
 
-void MyGLWidget::changeMode2()
+void MyGLWidgetModel::changeMode2()
 {
     makeCurrent();
     glUniform1i(modeLoc, 2);
     update();
 }
 
-void MyGLWidget::changeMode3()
+void MyGLWidgetModel::changeMode3()
 {
     makeCurrent();
     glUniform1i(modeLoc, 3);
     update();
 }
 
-void MyGLWidget::changeMode4()
+void MyGLWidgetModel::changeMode4()
 {
     makeCurrent();
     glUniform1i(modeLoc, 4);
     update();
 }
 
-void MyGLWidget::changeLightPos(int x)
+void MyGLWidgetModel::changeLightPos(int x)
 {
     makeCurrent();
     float xPos = (float)x;
@@ -108,7 +108,7 @@ void MyGLWidget::changeLightPos(int x)
 
 }
 
-void MyGLWidget::changeShininess(int x)
+void MyGLWidgetModel::changeShininess(int x)
 {
     makeCurrent();
     float xShine = (float)x;
@@ -117,7 +117,7 @@ void MyGLWidget::changeShininess(int x)
 
 }
 
-void MyGLWidget::changeLightR(int x)
+void MyGLWidgetModel::changeLightR(int x)
 {
     makeCurrent();
     float r = (float)x/255.0;
@@ -126,7 +126,7 @@ void MyGLWidget::changeLightR(int x)
     update();
 }
 
-void MyGLWidget::changeLightG(int x)
+void MyGLWidgetModel::changeLightG(int x)
 {
     makeCurrent();
     float g = (float)x/255.0;
@@ -135,7 +135,7 @@ void MyGLWidget::changeLightG(int x)
     update();
 }
 
-void MyGLWidget::changeLightB(int x)
+void MyGLWidgetModel::changeLightB(int x)
 {
     makeCurrent();
     float b = (float)x/255.0;
@@ -144,7 +144,7 @@ void MyGLWidget::changeLightB(int x)
     update();
 }
 
-void MyGLWidget::resizeGL(int width, int height)
+void MyGLWidgetModel::resizeGL(int width, int height)
 {
     resolution=glm::vec2(width, height);
     glUniform2fv(resolutionLoc, 1, &resolution[0]);
@@ -157,7 +157,7 @@ void MyGLWidget::resizeGL(int width, int height)
 
 }
 
-void MyGLWidget::createBuffers ()
+void MyGLWidgetModel::createBuffers ()
 {
     glm::vec3 VertCol[6];
     VertCol[0] = glm::vec3(-1.0, -1.0, 0.0);
@@ -207,7 +207,7 @@ void MyGLWidget::createBuffers ()
    glBindVertexArray(0);
 }
 
-void MyGLWidget::createBuffers2()
+void MyGLWidgetModel::createBuffers2()
 {
     glm::vec3 Verts[4];
     Verts[0] = glm::vec3(-1.0, 1.0, -1.0);
@@ -226,7 +226,7 @@ void MyGLWidget::createBuffers2()
 
 }
 
-void MyGLWidget::createBuffers3()
+void MyGLWidgetModel::createBuffers3()
 {
     // Creation of the Vertex Array Object (VAO)
     glGenVertexArrays(1, &VAO1);   //1. Generate VAO
@@ -251,7 +251,7 @@ void MyGLWidget::createBuffers3()
     glBindVertexArray(0);
 }
 
-void MyGLWidget::loadShaders()
+void MyGLWidgetModel::loadShaders()
 {
     program=new QOpenGLShaderProgram(this);
     if (!QFile::exists(":/model.frag")) {
@@ -305,13 +305,13 @@ void MyGLWidget::loadShaders()
 //        glUniform1i(modeLoc,1);
 }
 
-void MyGLWidget::showState(int s)
+void MyGLWidgetModel::showState(int s)
 {
     std::cout << "state:" << s << std::endl;
 }
 
 
-void MyGLWidget::keyPressEvent(QKeyEvent *e)
+void MyGLWidgetModel::keyPressEvent(QKeyEvent *e)
 {
     makeCurrent();
     switch(e->key())
@@ -338,7 +338,7 @@ void MyGLWidget::keyPressEvent(QKeyEvent *e)
     update();
 }
 
-void MyGLWidget::mouseMoveEvent(QMouseEvent *e)
+void MyGLWidgetModel::mouseMoveEvent(QMouseEvent *e)
 {
     makeCurrent();
     halfW = e->x();

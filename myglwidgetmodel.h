@@ -24,7 +24,7 @@
 
 
 
-class MyGLWidget : public QOpenGLWidget, QOpenGLFunctions_4_3_Core
+class MyGLWidgetModel : public QOpenGLWidget, QOpenGLFunctions_4_3_Core
 
 {
 
@@ -32,9 +32,9 @@ Q_OBJECT
 
 public:
 
-    MyGLWidget(QWidget *parent=0);
+    MyGLWidgetModel(QWidget *parent=0);
 
-    ~MyGLWidget();
+    ~MyGLWidgetModel();
 
 protected:
 

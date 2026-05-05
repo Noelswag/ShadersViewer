@@ -2,7 +2,7 @@
 
 #include <QApplication>
 
-#include "widget.h"
+#include "widget_Model.h"
 
 #include "launcher.h"
 
@@ -22,7 +22,7 @@ f.setProfile(QSurfaceFormat::CoreProfile);
 
 QSurfaceFormat::setDefaultFormat(f);
 
-Widget w;
+WidgetModel w;
 
 Launcher l;
 

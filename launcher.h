@@ -2,7 +2,8 @@
 #define LAUNCHER_H
 
 #include <QWidget>
-#include <widget.h>
+#include <widget_Model.h>
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Launcher; }
@@ -18,7 +19,7 @@ public:
 
 private:
     Ui::Launcher *ui;
-    Widget w;
+    WidgetModel w;
 
 public slots:
     void openModelViewer();

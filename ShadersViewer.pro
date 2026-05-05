@@ -15,22 +15,22 @@ SOURCES += \
     main.cpp \
     model.cpp \
     modelobj.cpp \
-    myglwidget.cpp \
+    myglwidgetmodel.cpp \
     scene.cpp \
-    widget.cpp
+    widget_Model.cpp
 
 HEADERS += \
     camera.h \
     launcher.h \
     model.h \
     modelobj.h \
-    myglwidget.h \
+    myglwidgetmodel.h \
     scene.h \
-    widget.h
+    widget_Model.h
 
 FORMS += \
-    widget.ui \
-    widget_Launcher.ui
+    widget_Launcher.ui \
+    widget_Model.ui
 
 TRANSLATIONS += \
     ShadersViewer_en_GB.ts

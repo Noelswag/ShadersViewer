@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>Widget</class>
- <widget class="QWidget" name="Widget">
+ <class>WidgetModel</class>
+ <widget class="QWidget" name="WidgetModel">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -19,7 +19,7 @@
      <item>
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <item>
-        <widget class="MyGLWidget" name="openGLWidget">
+        <widget class="MyGLWidgetModel" name="openGLWidget">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
            <horstretch>0</horstretch>
@@ -262,22 +262,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>MyGLWidget</class>
+   <class>MyGLWidgetModel</class>
    <extends>QOpenGLWidget</extends>
-   <header>myglwidget.h</header>
-   <slots>
-    <slot>changeToRed(int)</slot>
-    <slot>changeMode1()</slot>
-    <slot>changeMode2()</slot>
-    <slot>changeMode3()</slot>
-    <slot>changeMode4()</slot>
-    <slot>showState(int)</slot>
-    <slot>changeLightPos(int)</slot>
-    <slot>changeShininess(int)</slot>
-    <slot>changeLightR(int)</slot>
-    <slot>changeLightG(int)</slot>
-    <slot>changeLightB(int)</slot>
-   </slots>
+   <header>myglwidgetmodel.h</header>
   </customwidget>
  </customwidgets>
  <resources/>
@@ -285,7 +272,7 @@
   <connection>
    <sender>pushButton</sender>
    <signal>clicked()</signal>
-   <receiver>Widget</receiver>
+   <receiver>WidgetModel</receiver>
    <slot>close()</slot>
    <hints>
     <hint type="sourcelabel">
