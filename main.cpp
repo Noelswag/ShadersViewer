@@ -4,7 +4,7 @@
 
 #include "widget_Model.h"
 
-#include "launcher.h"
+#include "widget_Launcher.h"
 
 #include <QSurfaceFormat>
 

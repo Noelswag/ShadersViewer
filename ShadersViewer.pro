@@ -11,31 +11,31 @@ INCLUDEPATH+=C:/Qt/Qt5.12.12/Tools/glm-master
 
 SOURCES += \
     camera.cpp \
-    launcher.cpp \
     main.cpp \
     model.cpp \
     modelobj.cpp \
     myglwidgetmodel.cpp \
+    myglwidgetspheres.cpp \
     scene.cpp \
-    widget_Model.cpp
+    widget_Launcher.cpp \
+    widget_Model.cpp \
+    widget_Sphere.cpp
 
 HEADERS += \
     camera.h \
-    launcher.h \
     model.h \
     modelobj.h \
     myglwidgetmodel.h \
+    myglwidgetspheres.h \
     scene.h \
-    widget_Model.h
+    widget_Launcher.h \
+    widget_Model.h \
+    widget_Sphere.h
 
 FORMS += \
     widget_Launcher.ui \
-    widget_Model.ui
-
-TRANSLATIONS += \
-    ShadersViewer_en_GB.ts
-CONFIG += lrelease
-CONFIG += embed_translations
+    widget_Model.ui \
+    widget_Sphere.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

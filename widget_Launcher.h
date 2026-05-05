@@ -1,7 +1,8 @@
-#ifndef LAUNCHER_H
-#define LAUNCHER_H
+#ifndef WIDGET_LAUNCHER_H
+#define WIDGET_LAUNCHER_H
 
 #include <QWidget>
+#include <widget_Sphere.h>
 #include <widget_Model.h>
 
 
@@ -19,10 +20,12 @@ public:
 
 private:
     Ui::Launcher *ui;
-    WidgetModel w;
+    WidgetSphere s;
+    WidgetModel m;
 
 public slots:
+    void openSphereViewer();
     void openModelViewer();
 };
 
-#endif // LAUNCHER_H
+#endif // WIDGET_LAUNCHER_H

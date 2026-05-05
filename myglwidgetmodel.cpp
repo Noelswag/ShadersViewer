@@ -18,7 +18,7 @@ void MyGLWidgetModel::initializeGL()
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.5, 0.7, 1.0, 1.0);
     std::cout << "pre scene init" << std::endl;
-    scene.init();
+    scene.init(false);
     std::cout << "post scene init" << std::endl;
 //    loadShaders();
 //    model.load("models/HomerProves.obj");

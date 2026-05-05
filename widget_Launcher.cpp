@@ -1,4 +1,4 @@
-#include "launcher.h"
+#include "widget_Launcher.h"
 #include "ui_widget_Launcher.h"
 
 Launcher::Launcher(QWidget *parent)
@@ -13,8 +13,12 @@ Launcher::~Launcher()
     delete ui;
 }
 
+void Launcher::openSphereViewer()
+{
+    s.show();
+}
 
 void Launcher::openModelViewer()
 {
-    w.show();
+    m.show();
 }

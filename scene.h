@@ -14,7 +14,7 @@ public:
 
 
     void
-    init(),
+    init(bool scene),
     update(),
     render(),
     moveCameraForward(float dist),
