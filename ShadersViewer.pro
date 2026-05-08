@@ -16,6 +16,7 @@ SOURCES += \
     modelinstance.cpp \
     modelresource.cpp \
     myglwidgetmodel.cpp \
+    myglwidgetscene.cpp \
     myglwidgetspheres.cpp \
     scene.cpp \
     widget_Launcher.cpp \
@@ -29,6 +30,7 @@ HEADERS += \
     modelinstance.h \
     modelresource.h \
     myglwidgetmodel.h \
+    myglwidgetscene.h \
     myglwidgetspheres.h \
     scene.h \
     widget_Launcher.h \

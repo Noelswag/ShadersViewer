@@ -65,7 +65,75 @@ void Scene::init(bool scene)
     }
     else
     {
-        //implement how the scene would work
+        std::cout << "entering init" << std::endl;
+
+        ModelResource* test1 = new ModelResource("models/HomerProves.obj");
+        ModelResource* test2 = new ModelResource("models/Patricio.obj");
+        std::cout << "created models" << std::endl;
+
+        test1->init(":/model.vert", ":/model.frag");
+        test2->init(":/model.vert", ":/model.frag");
+        std::cout << "initialised models" << std::endl;
+
+        glm::mat4 TG1_1(1.0);
+        TG1_1 = glm::translate(TG1_1, glm::vec3(1.0, 0.0, 0.0));
+        //TG1 = glm::rotate(TG1, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+        TG1_1 = glm::scale(TG1_1, glm::vec3(1, 1, 1));
+        TG1_1 = glm::translate(TG1_1, -test1->findCenter());
+
+        glm::mat4 TG1_2(1.0);
+        TG1_2 = glm::translate(TG1_2, glm::vec3(-1.0, 0.0, 0.0));
+        //TG1 = glm::rotate(TG1, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+        TG1_2 = glm::scale(TG1_2, glm::vec3(1, 1, 1));
+        TG1_2 = glm::translate(TG1_2, -test1->findCenter());
+
+
+        glm::mat4 TG2_1(1.0);
+        TG2_1 = glm::translate(TG2_1, glm::vec3(.0, 0.0, 0.0));
+        //TG1 = glm::rotate(TG1, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+        TG2_1 = glm::scale(TG2_1, glm::vec3(0.5, 0.5, 0.5));
+        TG2_1 = glm::translate(TG2_1, -test2->findCenter());
+
+
+        std::cout << "created TG for the instances" << std::endl;
+
+        ModelInstance* testInstance1_1 = new ModelInstance();
+        testInstance1_1->setResource(test1);
+
+        ModelInstance* testInstance1_2 = new ModelInstance();
+        testInstance1_2->setResource(test1);
+
+        ModelInstance* testInstance2_1 = new ModelInstance();
+        testInstance2_1->setResource(test2);
+        std::cout << "created instances of the models" << std::endl;
+
+        testInstance1_1->setTG(TG1_1);
+        testInstance1_2->setTG(TG1_2);
+        testInstance2_1->setTG(TG2_1);
+        std::cout << "set TGs to the instances" << std::endl;
+
+        addModel(testInstance1_1);
+        addModel(testInstance1_2);
+        addModel(testInstance2_1);
+
+
+        std::cout << "added instances to the list" << std::endl;
+
+        glm::vec3 obs = glm::vec3(0,0,4);
+
+        glm::vec3 vrp = glm::vec3(0,0,0);
+
+        camera.init(obs, vrp, 90, 1);
+        std::cout << "Initiated Camera" << std::endl;
+        camera.setType(camera.cameraType::PERSPECTIVE);
+        std::cout << "Set Camera type" << std::endl;
+
+
+
+
+
+
+
     }
 }
 void Scene::addModel(ModelInstance* model)

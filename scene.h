@@ -17,6 +17,7 @@ public:
     init(bool scene),
     update(),
     render(),
+    createModelTransform(glm::vec3 targetPosition, float idealHeight),
     moveCameraForward(float dist),
     moveCameraUp(float dist),
     rotateCameraHorizontal(float angle),

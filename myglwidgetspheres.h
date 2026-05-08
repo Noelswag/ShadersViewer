@@ -1,6 +1,6 @@
-#ifndef MYGLWIDGET_H
+#ifndef MYGLWIDGETSPHERES_H
 
-#define MYGLWIDGET_H
+#define MYGLWIDGETSPHERES_H
 
 #include <QOpenGLFunctions_4_3_Core>
 
@@ -77,4 +77,4 @@ public slots:
 
 };
 
-#endif // MYGLWIDGET_H
+#endif // MYGLWIDGETSPHERES_H

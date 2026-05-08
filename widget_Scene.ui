@@ -17,7 +17,7 @@
    <item>
     <layout class="QVBoxLayout" name="verticalLayout_2">
      <item>
-      <widget class="QOpenGLWidget" name="openGLWidget">
+      <widget class="MyGLWidgetScene" name="openGLWidget">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
@@ -118,6 +118,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyGLWidgetScene</class>
+   <extends>QOpenGLWidget</extends>
+   <header>myglwidgetscene.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections>
   <connection>
@@ -127,8 +134,8 @@
    <slot>close()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>93</x>
-     <y>578</y>
+     <x>92</x>
+     <y>586</y>
     </hint>
     <hint type="destinationlabel">
      <x>523</x>
