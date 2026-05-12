@@ -318,7 +318,6 @@ void MyGLWidgetScene::keyPressEvent(QKeyEvent *e)
     switch(e->key())
     {
         case Qt::Key_A:
-        halfW--;
         scene.orbitCamera(-45);
         break;
 

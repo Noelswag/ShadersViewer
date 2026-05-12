@@ -183,6 +183,11 @@ void ModelResource::createBuffers()
             glBindTexture(GL_TEXTURE_2D, 0);
             std::cout << "Loaded texture: " << model.textureName << std::endl;
         }
+
+    }
+    else
+    {
+        std::cout << "TEXTURE NOT FOUND" << std::endl;
     }
 }
 
@@ -218,7 +223,7 @@ void ModelResource::render(glm::mat4 TG)
     std::cout << "declared view" << std::endl;
 
     // Bind texture if available
-    if (textureID != 0)
+    if (textureID != 0 && useTexture)
     {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, textureID);
@@ -279,3 +284,14 @@ float ModelResource::findRadius()
 {
     return glm::distance(AABB[0], AABB[1])/2;
 }
+
+float ModelResource::findHeight()
+{
+    return AABB[1].y - AABB[0].y;
+}   
+
+void ModelResource::setUseTexture(bool use)
+{
+    useTexture = use;
+}
+

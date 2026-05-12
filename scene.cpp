@@ -11,7 +11,8 @@ void Scene::init(bool scene)
     if(!scene)
     {
         std::cout << "entering init" << std::endl;
-        ModelResource* test = new ModelResource("models/Patricio.obj");
+        ModelResource* test = new ModelResource("models/cat.obj");
+        addResource(test);
         //ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
         std::cout << "created model" << std::endl;
         test->init(":/model.vert", ":/model.frag");
@@ -20,7 +21,7 @@ void Scene::init(bool scene)
 
         glm::mat4 TG(1.0);
         TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
-        //TG = glm::rotate(TG, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+        TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
         TG = glm::scale(TG, glm::vec3(1, 1, 1));
         TG = glm::translate(TG, -test->findCenter());
 
@@ -68,7 +69,9 @@ void Scene::init(bool scene)
         std::cout << "entering init" << std::endl;
 
         ModelResource* test1 = new ModelResource("models/HomerProves.obj");
-        ModelResource* test2 = new ModelResource("models/Patricio.obj");
+        addResource(test1);
+        ModelResource* test2 = new ModelResource("models/graf_wall.obj");
+        addResource(test2);
         std::cout << "created models" << std::endl;
 
         test1->init(":/model.vert", ":/model.frag");
@@ -107,7 +110,8 @@ void Scene::init(bool scene)
         testInstance2_1->setResource(test2);
         std::cout << "created instances of the models" << std::endl;
 
-        testInstance1_1->setTG(TG1_1);
+        //testInstance1_1->setTG(TG1_1);
+        testInstance1_1->createModelTransform(glm::vec3(1.0, 0.0, 0.0), 1.0, glm::vec3(0, 1, 0), 0);
         testInstance1_2->setTG(TG1_2);
         testInstance2_1->setTG(TG2_1);
         std::cout << "set TGs to the instances" << std::endl;
@@ -139,6 +143,11 @@ void Scene::init(bool scene)
 void Scene::addModel(ModelInstance* model)
 {
     models.push_back(model);
+}
+
+void Scene::addResource(ModelResource* resource)
+{
+    resources.push_back(resource);
 }
 
 void Scene::moveCameraForward(float dist)
@@ -196,3 +205,13 @@ void Scene::setCameraAspectRatio(float ra)
 {
     camera.setAspectRatio(ra);
 }
+
+void Scene::toggleTexture(bool use)
+{
+    for(ModelResource* r : resources)
+    {
+        r->setUseTexture(use);
+    }
+}
+
+

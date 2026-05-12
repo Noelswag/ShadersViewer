@@ -81,6 +81,7 @@ public slots:
     void changeLightR(int R);
     void changeLightG(int G);
     void changeLightB(int B);
+    //void toggleTexture(bool check);
 
 
 

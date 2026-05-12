@@ -347,3 +347,9 @@ void MyGLWidgetModel::mouseMoveEvent(QMouseEvent *e)
     glUniform1f(halfHLoc, halfH);
     update();
 }
+
+void MyGLWidgetModel::toggleTexture(bool check)
+{
+    scene.toggleTexture(check);
+    update();
+}

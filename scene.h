@@ -10,20 +10,21 @@ class Scene : public QOpenGLFunctions_4_3_Core
 public:
     Scene();
     std::vector<ModelInstance*> models;
+    std::vector<ModelResource*> resources;
 
 
-
+    void toggleTexture(bool use);
     void
     init(bool scene),
     update(),
     render(),
-    createModelTransform(glm::vec3 targetPosition, float idealHeight),
     moveCameraForward(float dist),
     moveCameraUp(float dist),
     rotateCameraHorizontal(float angle),
     rotateCameraVertical(float angle),
     orbitCamera(float angle),
     addModel(ModelInstance* model),
+    addResource(ModelResource* resource),
     setCameraAspectRatio(float ra);
     Camera camera;
 };

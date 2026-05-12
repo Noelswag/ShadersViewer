@@ -41,12 +41,15 @@ public:
     glm::mat4 proj, view;
 
     float findRadius();
+    float findHeight();
+    bool useTexture = true; 
 
 
     void
     computeAABB(),
     createBuffers(),
     loadShaders(),
+    setUseTexture(bool use),
     setProj(glm::mat4 proj),
     setView(glm::mat4 view),
     init(std::string _vertPath, std::string _fragPath),

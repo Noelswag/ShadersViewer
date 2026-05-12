@@ -97,7 +97,17 @@
      <item>
       <widget class="QCheckBox" name="checkBox">
        <property name="text">
-        <string>Material</string>
+        <string>Texture</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="checkBox_2">
+       <property name="text">
+        <string>Normals</string>
        </property>
       </widget>
      </item>
@@ -130,6 +140,9 @@
    <class>MyGLWidgetModel</class>
    <extends>QOpenGLWidget</extends>
    <header>myglwidgetmodel.h</header>
+   <slots>
+    <slot>toggleTexture(bool)</slot>
+   </slots>
   </customwidget>
  </customwidgets>
  <resources/>
@@ -141,12 +154,28 @@
    <slot>close()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>93</x>
-     <y>578</y>
+     <x>90</x>
+     <y>588</y>
     </hint>
     <hint type="destinationlabel">
      <x>523</x>
      <y>321</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>checkBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>toggleTexture(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>738</x>
+     <y>123</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>676</x>
+     <y>56</y>
     </hint>
    </hints>
   </connection>
