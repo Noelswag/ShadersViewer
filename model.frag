@@ -2,8 +2,16 @@
 
 out vec4 FragColor;
 in vec3 fcolor;
+in vec2 ftexCoord;
+
+uniform sampler2D texMap;
+uniform int hasTexture;
 
 void main(void)
 {
-    FragColor = vec4(fcolor, 1.0);
+    if (hasTexture == 1) {
+        FragColor = texture(texMap, ftexCoord);
+    } else {
+        FragColor = vec4(fcolor, 1.0);
+    }
 }
