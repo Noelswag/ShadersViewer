@@ -58,9 +58,13 @@ public:
     VAO1,
     vertexLoc,
     colorLoc,
+    texCoordLoc,
     TGLoc,
     projLoc,
-    viewLoc;
+    viewLoc,
+    hasTextureLoc,
+    texMapLoc,
+    textureID;
 
 
 };

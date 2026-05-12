@@ -100,13 +100,18 @@ void ModelResource::loadShaders()
     colorLoc = program.attributeLocation("color");
     std::cout << "added color attrib" << std::endl;
 
+    texCoordLoc = program.attributeLocation("texCoord");
+    std::cout << "added texCoord attrib" << std::endl;
+
     TGLoc = program.uniformLocation("TG");
     std::cout << "added TG Uniform" << std::endl;
 
     projLoc = program.uniformLocation("Proj");
     viewLoc = program.uniformLocation("View");
+    hasTextureLoc = program.uniformLocation("hasTexture");
+    texMapLoc = program.uniformLocation("texMap");
 
-    std::cout << "added proj and view uniforms" << std::endl;
+    std::cout << "added proj, view, hasTexture and texMap uniforms" << std::endl;
 
     program.release();
     std::cout << "released program" << std::endl;
@@ -127,30 +132,58 @@ void ModelResource::createBuffers()
     glBindVertexArray(VAO1);           //2. Bind VAO
     std::cout << "Bound VAO" << std::endl;
 
-    // Creation of the VBO with vertices data
-    GLuint VBO[2];
-    glGenBuffers(2, VBO);             //3. Generate VBO
-    std::cout << "Generated VBO" << std::endl;
-    glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);   //4. Activate the VBO
-    std::cout << "Activated VBO" << std::endl;
-    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_vertices(), GL_STATIC_DRAW); //5.Fill the VBO
-    std::cout << "Filled VBO" << std::endl;
+    // Creation of the VBOs (vertices, diffuse color, tex coords)
+    GLuint VBO[3];
+    glGenBuffers(3, VBO);             //3. Generate VBOs
+    std::cout << "Generated VBOs" << std::endl;
 
-    // Activation of the attribute
-    glVertexAttribPointer(vertexLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
+    // VBO[0]: vertex positions
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_vertices(), GL_STATIC_DRAW);
+    glVertexAttribPointer(vertexLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
     glEnableVertexAttribArray(vertexLoc);
     std::cout << "Activated Vertex Attribute" << std::endl;
 
-    glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);   //4. Activate the VBO
-    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matdiff(), GL_STATIC_DRAW); //5.Fill the VBO
-
-    // Activation of the attribute
-    glVertexAttribPointer(colorLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);   //6. Activate attribute    3=number of components of the vertices
+    // VBO[1]: diffuse color
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matdiff(), GL_STATIC_DRAW);
+    glVertexAttribPointer(colorLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
     glEnableVertexAttribArray(colorLoc);
     std::cout << "Activated Color Attribute" << std::endl;
 
+    // VBO[2]: texture coordinates (vec2 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[2]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 2, model.VBO_texCoords(), GL_STATIC_DRAW);
+    glVertexAttribPointer(texCoordLoc, 2, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(texCoordLoc);
+    std::cout << "Activated TexCoord Attribute" << std::endl;
 
     glBindVertexArray(0);
+
+    // Load texture from disk if the model has one
+    textureID = 0;
+    if (!model.textureName.empty())
+    {
+        QImage img(model.textureName.c_str());
+        if (img.isNull())
+        {
+            std::cout << "WARNING: Could not load texture: " << model.textureName << std::endl;
+        }
+        else
+        {
+            img = img.convertToFormat(QImage::Format_RGBA8888).mirrored();
+            glGenTextures(1, &textureID);
+            glBindTexture(GL_TEXTURE_2D, textureID);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA,
+                         img.width(), img.height(), 0,
+                         GL_RGBA, GL_UNSIGNED_BYTE, img.bits());
+            glGenerateMipmap(GL_TEXTURE_2D);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glBindTexture(GL_TEXTURE_2D, 0);
+            std::cout << "Loaded texture: " << model.textureName << std::endl;
+        }
+    }
 }
 
 void ModelResource::init(std::string _vertPath, std::string _fragPath)
@@ -184,11 +217,26 @@ void ModelResource::render(glm::mat4 TG)
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
     std::cout << "declared view" << std::endl;
 
-
+    // Bind texture if available
+    if (textureID != 0)
+    {
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, textureID);
+        glUniform1i(texMapLoc, 0);      // sampler uses texture unit 0
+        glUniform1i(hasTextureLoc, 1);
+    }
+    else
+    {
+        glUniform1i(hasTextureLoc, 0);
+    }
 
     glBindVertexArray(VAO1);                        //1. Enable the VAO
     glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
     glBindVertexArray(0);
+
+    // Unbind texture
+    if (textureID != 0)
+        glBindTexture(GL_TEXTURE_2D, 0);
 
     program.release();
 
