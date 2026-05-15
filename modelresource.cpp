@@ -103,6 +103,12 @@ void ModelResource::loadShaders()
     normalLoc = program.attributeLocation("normal");
     std::cout << "added normal attrib" << std::endl;
 
+    tangentLoc = program.attributeLocation("tangent");
+    std::cout << "added tangent attrib" << std::endl;
+
+    bitangentLoc = program.attributeLocation("bitangent");
+    std::cout << "added bitangent attrib" << std::endl;
+
     matambLoc = program.attributeLocation("matamb");
     std::cout << "added matamb attrib" << std::endl;
 
@@ -118,13 +124,15 @@ void ModelResource::loadShaders()
     TGLoc = program.uniformLocation("TG");
     std::cout << "added TG Uniform" << std::endl;
 
-    projLoc = program.uniformLocation("Proj");
-    viewLoc = program.uniformLocation("View");
-    hasTextureLoc = program.uniformLocation("hasTexture");
-    texMapLoc = program.uniformLocation("texMap");
-    lightPosLoc = program.uniformLocation("lightPos");
+    projLoc        = program.uniformLocation("Proj");
+    viewLoc        = program.uniformLocation("View");
+    hasTextureLoc  = program.uniformLocation("hasTexture");
+    texMapLoc      = program.uniformLocation("texMap");
+    hasBumpMapLoc  = program.uniformLocation("hasBumpMap");
+    bumpMapLoc     = program.uniformLocation("bumpMap");
+    lightPosLoc    = program.uniformLocation("lightPos");
 
-    std::cout << "added proj, view, hasTexture, lightPos and texMap uniforms" << std::endl;
+    std::cout << "added proj, view, texture and bump uniforms" << std::endl;
 
     program.release();
     std::cout << "released program" << std::endl;
@@ -145,9 +153,9 @@ void ModelResource::createBuffers()
     glBindVertexArray(VAO1);           //2. Bind VAO
     std::cout << "Bound VAO" << std::endl;
 
-    // Creation of the VBOs (vertices, diffuse color, tex coords, normals, matamb, matspec, matshin)
-    GLuint VBO[7];
-    glGenBuffers(7, VBO);             //3. Generate VBOs
+    // Creation of the VBOs (vertices, color, texcoords, normals, matamb, matspec, matshin, tangents, bitangents)
+    GLuint VBO[9];
+    glGenBuffers(9, VBO);             //3. Generate VBOs
     std::cout << "Generated VBOs" << std::endl;
 
     // VBO[0]: vertex positions
@@ -199,9 +207,23 @@ void ModelResource::createBuffers()
     glEnableVertexAttribArray(matshinLoc);
     std::cout << "Activated Matshin Attribute" << std::endl;
 
+    // VBO[7]: tangents (vec3 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[7]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_tangents(), GL_STATIC_DRAW);
+    glVertexAttribPointer(tangentLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(tangentLoc);
+    std::cout << "Activated Tangent Attribute" << std::endl;
+
+    // VBO[8]: bitangents (vec3 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[8]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_bitangents(), GL_STATIC_DRAW);
+    glVertexAttribPointer(bitangentLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(bitangentLoc);
+    std::cout << "Activated Bitangent Attribute" << std::endl;
+
     glBindVertexArray(0);
 
-    // Load texture from disk if the model has one
+    // Load diffuse texture
     textureID = 0;
     if (!model.textureName.empty())
     {
@@ -224,11 +246,39 @@ void ModelResource::createBuffers()
             glBindTexture(GL_TEXTURE_2D, 0);
             std::cout << "Loaded texture: " << model.textureName << std::endl;
         }
-
     }
     else
     {
         std::cout << "TEXTURE NOT FOUND" << std::endl;
+    }
+
+    // Load normal/bump map
+    bumpID = 0;
+    if (!model.bumpName.empty())
+    {
+        QImage bmp(model.bumpName.c_str());
+        if (bmp.isNull())
+        {
+            std::cout << "WARNING: Could not load bump map: " << model.bumpName << std::endl;
+        }
+        else
+        {
+            bmp = bmp.convertToFormat(QImage::Format_RGBA8888).mirrored();
+            glGenTextures(1, &bumpID);
+            glBindTexture(GL_TEXTURE_2D, bumpID);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA,
+                         bmp.width(), bmp.height(), 0,
+                         GL_RGBA, GL_UNSIGNED_BYTE, bmp.bits());
+            glGenerateMipmap(GL_TEXTURE_2D);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glBindTexture(GL_TEXTURE_2D, 0);
+            std::cout << "Loaded bump map: " << model.bumpName << std::endl;
+        }
+    }
+    else
+    {
+        std::cout << "BUMP MAP NOT FOUND" << std::endl;
     }
 }
 
@@ -265,12 +315,12 @@ void ModelResource::render(glm::mat4 TG)
     glUniform3fv(lightPosLoc,1,&lightPos[0]);
     std::cout << "declared lightPos" << std::endl;
 
-    // Bind texture if available
+    // Bind diffuse texture (unit 0)
     if (textureID != 0 && useTexture)
     {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, textureID);
-        glUniform1i(texMapLoc, 0);      // sampler uses texture unit 0
+        glUniform1i(texMapLoc, 0);
         glUniform1i(hasTextureLoc, 1);
     }
     else
@@ -278,13 +328,28 @@ void ModelResource::render(glm::mat4 TG)
         glUniform1i(hasTextureLoc, 0);
     }
 
-    glBindVertexArray(VAO1);                        //1. Enable the VAO
-    glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);   //2. Renders the VAO
+    // Bind normal/bump map (unit 1)
+    if (bumpID != 0 && useNormal)
+    {
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, bumpID);
+        glUniform1i(bumpMapLoc, 1);
+        glUniform1i(hasBumpMapLoc, 1);
+    }
+    else
+    {
+        glUniform1i(hasBumpMapLoc, 0);
+    }
+
+    glBindVertexArray(VAO1);
+    glDrawArrays(GL_TRIANGLES, 0, model.faces().size()*3);
     glBindVertexArray(0);
 
-    // Unbind texture
-    if (textureID != 0)
-        glBindTexture(GL_TEXTURE_2D, 0);
+    // Unbind textures
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 
     program.release();
 

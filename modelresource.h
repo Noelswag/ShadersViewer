@@ -65,6 +65,8 @@ public:
     vertexLoc,
     colorLoc,
     normalLoc,
+    tangentLoc,
+    bitangentLoc,
     matambLoc,
     matspecLoc,
     matshinLoc,
@@ -75,6 +77,9 @@ public:
     hasTextureLoc,
     texMapLoc,
     textureID,
+    bumpID,
+    hasBumpMapLoc,
+    bumpMapLoc,
     lightPosLoc;
 
 

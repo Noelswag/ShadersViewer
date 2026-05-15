@@ -109,6 +109,9 @@
        <property name="text">
         <string>Normals</string>
        </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
       </widget>
      </item>
      <item>
@@ -170,6 +173,7 @@
     <slot>toggleTexture(bool)</slot>
     <slot>changeLightOffset(int)</slot>
     <slot>loadModelFromFile()</slot>
+    <slot>toggleNormalMap(bool)</slot>
    </slots>
   </customwidget>
  </customwidgets>
@@ -236,6 +240,22 @@
     <hint type="destinationlabel">
      <x>599</x>
      <y>328</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>checkBox_2</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>toggleNormalMap(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>709</x>
+     <y>161</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>614</x>
+     <y>176</y>
     </hint>
    </hints>
   </connection>

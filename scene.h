@@ -18,9 +18,10 @@ public:
     float radius;
 
     void toggleTexture(bool use);
+    void toggleNormalMap(bool use);
     void
     init(bool scene),
-    initAsModelViewer(std::string path = "models/cat.obj"),
+    initAsModelViewer(std::string path = "models/ember.obj"),
     update(),
     render(),
     moveCameraForward(float dist),

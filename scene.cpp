@@ -166,6 +166,14 @@ void Scene::toggleTexture(bool use)
     }
 }
 
+void Scene::toggleNormalMap(bool use)
+{
+    for(ModelResource* r : resources)
+    {
+        r->setUseNormal(use);
+    }
+}
+
 void Scene::setOffset(int _offset)
 {
     offset= _offset;

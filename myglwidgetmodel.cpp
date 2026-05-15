@@ -358,6 +358,13 @@ void MyGLWidgetModel::toggleTexture(bool check)
     update();
 }
 
+void MyGLWidgetModel::toggleNormalMap(bool check)
+{
+    makeCurrent();
+    scene.toggleNormalMap(check);
+    update();
+}
+
 void MyGLWidgetModel::changeLightOffset(int o)
 {
     makeCurrent();
