@@ -36,7 +36,8 @@ public:
 
     glm::vec3 AABB[2],
     findCenter(),
-    findBase();
+    findBase(),
+    lightPos;
 
     glm::mat4 proj, view;
 
@@ -50,8 +51,9 @@ public:
     createBuffers(),
     loadShaders(),
     setUseTexture(bool use),
-    setProj(glm::mat4 proj),
-    setView(glm::mat4 view),
+    setProj(glm::mat4 _proj),
+    setView(glm::mat4 _view),
+    setlightPos(glm::vec3 _lightpos),
     init(std::string _vertPath, std::string _fragPath),
     render(glm::mat4 TG);
 
@@ -61,13 +63,18 @@ public:
     VAO1,
     vertexLoc,
     colorLoc,
+    normalLoc,
+    matambLoc,
+    matspecLoc,
+    matshinLoc,
     texCoordLoc,
     TGLoc,
     projLoc,
     viewLoc,
     hasTextureLoc,
     texMapLoc,
-    textureID;
+    textureID,
+    lightPosLoc;
 
 
 };

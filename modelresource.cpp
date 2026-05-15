@@ -100,6 +100,18 @@ void ModelResource::loadShaders()
     colorLoc = program.attributeLocation("color");
     std::cout << "added color attrib" << std::endl;
 
+    normalLoc = program.attributeLocation("normal");
+    std::cout << "added normal attrib" << std::endl;
+
+    matambLoc = program.attributeLocation("matamb");
+    std::cout << "added matamb attrib" << std::endl;
+
+    matspecLoc = program.attributeLocation("matspec");
+    std::cout << "added matspec attrib" << std::endl;
+
+    matshinLoc = program.attributeLocation("matshin");
+    std::cout << "added matshin attrib" << std::endl;
+
     texCoordLoc = program.attributeLocation("texCoord");
     std::cout << "added texCoord attrib" << std::endl;
 
@@ -110,8 +122,9 @@ void ModelResource::loadShaders()
     viewLoc = program.uniformLocation("View");
     hasTextureLoc = program.uniformLocation("hasTexture");
     texMapLoc = program.uniformLocation("texMap");
+    lightPosLoc = program.uniformLocation("lightPos");
 
-    std::cout << "added proj, view, hasTexture and texMap uniforms" << std::endl;
+    std::cout << "added proj, view, hasTexture, lightPos and texMap uniforms" << std::endl;
 
     program.release();
     std::cout << "released program" << std::endl;
@@ -132,9 +145,9 @@ void ModelResource::createBuffers()
     glBindVertexArray(VAO1);           //2. Bind VAO
     std::cout << "Bound VAO" << std::endl;
 
-    // Creation of the VBOs (vertices, diffuse color, tex coords)
-    GLuint VBO[3];
-    glGenBuffers(3, VBO);             //3. Generate VBOs
+    // Creation of the VBOs (vertices, diffuse color, tex coords, normals, matamb, matspec, matshin)
+    GLuint VBO[7];
+    glGenBuffers(7, VBO);             //3. Generate VBOs
     std::cout << "Generated VBOs" << std::endl;
 
     // VBO[0]: vertex positions
@@ -144,7 +157,7 @@ void ModelResource::createBuffers()
     glEnableVertexAttribArray(vertexLoc);
     std::cout << "Activated Vertex Attribute" << std::endl;
 
-    // VBO[1]: diffuse color
+    // VBO[1]: diffuse color (used as 'color' in shader)
     glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);
     glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matdiff(), GL_STATIC_DRAW);
     glVertexAttribPointer(colorLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
@@ -157,6 +170,34 @@ void ModelResource::createBuffers()
     glVertexAttribPointer(texCoordLoc, 2, GL_FLOAT, GL_FALSE, 0, 0);
     glEnableVertexAttribArray(texCoordLoc);
     std::cout << "Activated TexCoord Attribute" << std::endl;
+
+    // VBO[3]: normals (vec3 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[3]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_normals(), GL_STATIC_DRAW);
+    glVertexAttribPointer(normalLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(normalLoc);
+    std::cout << "Activated Normal Attribute" << std::endl;
+
+    // VBO[4]: ambient material (vec3 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[4]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matamb(), GL_STATIC_DRAW);
+    glVertexAttribPointer(matambLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(matambLoc);
+    std::cout << "Activated Matamb Attribute" << std::endl;
+
+    // VBO[5]: specular material (vec3 per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[5]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 3, model.VBO_matspec(), GL_STATIC_DRAW);
+    glVertexAttribPointer(matspecLoc, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(matspecLoc);
+    std::cout << "Activated Matspec Attribute" << std::endl;
+
+    // VBO[6]: shininess (1 float per vertex)
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[6]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat)*model.faces().size() * 3 * 1, model.VBO_matshin(), GL_STATIC_DRAW);
+    glVertexAttribPointer(matshinLoc, 1, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(matshinLoc);
+    std::cout << "Activated Matshin Attribute" << std::endl;
 
     glBindVertexArray(0);
 
@@ -221,6 +262,8 @@ void ModelResource::render(glm::mat4 TG)
     std::cout << "declared proj" << std::endl;
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
     std::cout << "declared view" << std::endl;
+    glUniform3fv(lightPosLoc,1,&lightPos[0]);
+    std::cout << "declared lightPos" << std::endl;
 
     // Bind texture if available
     if (textureID != 0 && useTexture)
@@ -256,6 +299,11 @@ void ModelResource::setProj(glm::mat4 _proj)
 void ModelResource::setView(glm::mat4 _view)
 {
     view=_view;
+}
+
+void ModelResource::setlightPos(glm::vec3 _lightpos)
+{
+    lightPos=_lightpos;
 }
 
 glm::vec3 ModelResource::findCenter()

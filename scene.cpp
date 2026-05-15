@@ -8,6 +8,8 @@ Scene::Scene()
 void Scene::init(bool scene)
 {
 
+    lightPosition = glm::vec3(0,1,-20);
+
     if(!scene)
     {
         std::cout << "entering init" << std::endl;
@@ -48,6 +50,8 @@ void Scene::init(bool scene)
 
         float radius = test->findRadius();
         std::cout << "radius: " << radius << std::endl;
+        lightPosition = glm::vec3(0, radius + radius/2, radius+ radius/2);
+
 
         glm::vec3 obs = glm::vec3(0,0, radius + 4);
         std::cout << "OBS: (" << obs.x << ", " << obs.y << ", " << obs. z<< ")" << std::endl;
@@ -190,6 +194,8 @@ void Scene::render()
         std::cout << "set project matrix" << std::endl;
         i->getResource()->setView(view);
         std::cout << "set view matrix" << std::endl;
+        i->getResource()->setlightPos(lightPosition);
+        std::cout << "set light position" << std::endl;
         i->render();
         std::cout << "rendered item" << std::endl;
 

@@ -13,6 +13,8 @@ public:
     std::vector<ModelResource*> resources;
 
 
+    glm::vec3 lightPosition;
+
     void toggleTexture(bool use);
     void
     init(bool scene),
