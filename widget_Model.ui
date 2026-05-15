@@ -112,6 +112,32 @@
       </widget>
      </item>
      <item>
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>Light</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="horizontalSlider">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimum">
+        <number>-1</number>
+       </property>
+       <property name="maximum">
+        <number>1</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QPushButton" name="pushButton_2">
        <property name="text">
         <string>Load Model</string>
@@ -142,6 +168,8 @@
    <header>myglwidgetmodel.h</header>
    <slots>
     <slot>toggleTexture(bool)</slot>
+    <slot>changeLightOffset(int)</slot>
+    <slot>loadModelFromFile()</slot>
    </slots>
   </customwidget>
  </customwidgets>
@@ -154,8 +182,8 @@
    <slot>close()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>90</x>
-     <y>588</y>
+     <x>92</x>
+     <y>586</y>
     </hint>
     <hint type="destinationlabel">
      <x>523</x>
@@ -176,6 +204,38 @@
     <hint type="destinationlabel">
      <x>676</x>
      <y>56</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>horizontalSlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>changeLightOffset(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>714</x>
+     <y>208</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>550</x>
+     <y>190</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>pushButton_2</sender>
+   <signal>clicked()</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>loadModelFromFile()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>767</x>
+     <y>239</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>599</x>
+     <y>328</y>
     </hint>
    </hints>
   </connection>

@@ -83,6 +83,8 @@ public slots:
     void changeLightG(int G);
     void changeLightB(int B);
     void toggleTexture(bool check);
+    void changeLightOffset (int o);
+    void loadModelFromFile();
 
 
 

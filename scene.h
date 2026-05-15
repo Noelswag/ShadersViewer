@@ -11,13 +11,16 @@ public:
     Scene();
     std::vector<ModelInstance*> models;
     std::vector<ModelResource*> resources;
+    float offset = 0;
 
 
     glm::vec3 lightPosition;
+    float radius;
 
     void toggleTexture(bool use);
     void
     init(bool scene),
+    initAsModelViewer(std::string path = "models/cat.obj"),
     update(),
     render(),
     moveCameraForward(float dist),
@@ -27,7 +30,9 @@ public:
     orbitCamera(float angle),
     addModel(ModelInstance* model),
     addResource(ModelResource* resource),
-    setCameraAspectRatio(float ra);
+    setOffset(int offset),
+    setCameraAspectRatio(float ra),
+    setlightPosition();
     Camera camera;
 };
 

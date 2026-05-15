@@ -44,13 +44,14 @@ public:
     float findRadius();
     float findHeight();
     bool useTexture = true; 
-
+    bool useNormal = true;
 
     void
     computeAABB(),
     createBuffers(),
     loadShaders(),
     setUseTexture(bool use),
+    setUseNormal(bool use),
     setProj(glm::mat4 _proj),
     setView(glm::mat4 _view),
     setlightPos(glm::vec3 _lightpos),

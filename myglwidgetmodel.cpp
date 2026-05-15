@@ -1,4 +1,7 @@
 #include "myglwidgetmodel.h"
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QFileInfo>
 MyGLWidgetModel::MyGLWidgetModel(QWidget* parent):QOpenGLWidget(parent)
 
 {
@@ -350,6 +353,41 @@ void MyGLWidgetModel::mouseMoveEvent(QMouseEvent *e)
 
 void MyGLWidgetModel::toggleTexture(bool check)
 {
+    makeCurrent();
     scene.toggleTexture(check);
+    update();
+}
+
+void MyGLWidgetModel::changeLightOffset(int o)
+{
+    makeCurrent();
+    scene.setOffset(o);
+    update();
+}
+
+void MyGLWidgetModel::loadModelFromFile()
+{
+    QString filePath = QFileDialog::getOpenFileName(
+        this,
+        tr("Open 3D Model"),
+        QString(),
+        tr("OBJ Models (*.obj)"));
+
+    // Dialog was cancelled
+    if (filePath.isEmpty())
+        return;
+
+    // Guard: reject anything that isn't a .obj file
+    if (QFileInfo(filePath).suffix().toLower() != "obj")
+    {
+        QMessageBox::warning(
+            this,
+            tr("Unsupported Format"),
+            tr("Only .obj files are supported.\nPlease select a valid .obj file."));
+        return;
+    }
+
+    makeCurrent();
+    scene.initAsModelViewer(filePath.toStdString());
     update();
 }

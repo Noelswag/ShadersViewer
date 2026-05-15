@@ -343,3 +343,8 @@ void ModelResource::setUseTexture(bool use)
     useTexture = use;
 }
 
+void ModelResource::setUseNormal(bool use)
+{
+    useNormal = use;
+}
+

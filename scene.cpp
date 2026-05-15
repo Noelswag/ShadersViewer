@@ -12,61 +12,7 @@ void Scene::init(bool scene)
 
     if(!scene)
     {
-        std::cout << "entering init" << std::endl;
-        ModelResource* test = new ModelResource("models/cat.obj");
-        addResource(test);
-        //ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
-        std::cout << "created model" << std::endl;
-        test->init(":/model.vert", ":/model.frag");
-        //test2->init(":/model.vert", ":/model.frag");
-        std::cout << "initiated model" << std::endl;
-
-        glm::mat4 TG(1.0);
-        TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
-        TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
-        TG = glm::scale(TG, glm::vec3(1, 1, 1));
-        TG = glm::translate(TG, -test->findCenter());
-
-        std::cout << "created TG for the model" << std::endl;
-        ModelInstance* testInstance = new ModelInstance();
-        testInstance->setResource(test);
-        testInstance->setTG(TG);
-
-
-
-        std::cout << "set TG to the model" << std::endl;
-
-    //    glm::mat4 TG2(1.0);
-    //    TG2 = glm::translate(TG2, glm::vec3(0.0, 0.0, -3.0));
-    //    TG2 = glm::rotate(TG2, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
-    //    TG2 = glm::scale(TG2, glm::vec3(1, 1, 1));
-    //    TG2 = glm::translate(TG2, -test2->findCenter());
-    //    test2->setTG(TG2);
-
-
-        addModel(testInstance);
-        //addModel(test2);
-        std::cout << "Added model to the list" << std::endl;
-
-        float radius = test->findRadius();
-        std::cout << "radius: " << radius << std::endl;
-        lightPosition = glm::vec3(0, radius + radius/2, radius+ radius/2);
-
-
-        glm::vec3 obs = glm::vec3(0,0, radius + 4);
-        std::cout << "OBS: (" << obs.x << ", " << obs.y << ", " << obs. z<< ")" << std::endl;
-        glm::vec3 vrp = glm::vec3(0,0,0);
-        std::cout << "VRP: (" << vrp.x << ", " << vrp.y << ", " << vrp. z<< ")" << std::endl;
-
-        float distance = glm::distance(obs, vrp);
-        std::cout << "Distance: " << distance << std::endl;
-        float fov = 2 * glm::degrees(glm::asin(radius/distance));
-        std::cout << "FOV: " << fov << std::endl;
-
-        camera.init(obs, vrp, fov, 1);
-        std::cout << "Initiated Camera" << std::endl;
-        camera.setType(camera.cameraType::PERSPECTIVE);
-        std::cout << "Set Camera type" << std::endl;
+        initAsModelViewer();
     }
     else
     {
@@ -220,4 +166,79 @@ void Scene::toggleTexture(bool use)
     }
 }
 
+void Scene::setOffset(int _offset)
+{
+    offset= _offset;
+    setlightPosition();
+}
 
+void Scene::setlightPosition()
+{
+    lightPosition = glm::vec3(offset * radius, radius + radius/2, radius+ radius/2);
+    std::cout << "set light position at " << lightPosition.x << ", " << lightPosition.y << ", " << lightPosition.z << ", " << std::endl;
+}
+
+void Scene::initAsModelViewer(std::string path)
+{
+    // Clear any previously loaded instances and resources
+    for (ModelInstance* m : models)   delete m;
+    models.clear();
+    for (ModelResource* r : resources) delete r;
+    resources.clear();
+
+    std::cout << "entering init" << std::endl;
+    ModelResource* test = new ModelResource(path);
+    addResource(test);
+    //ModelOBJ* test2 = new ModelOBJ("models/Patricio.obj");
+    std::cout << "created model" << std::endl;
+    test->init(":/model.vert", ":/model.frag");
+    //test2->init(":/model.vert", ":/model.frag");
+    std::cout << "initiated model" << std::endl;
+
+    glm::mat4 TG(1.0);
+    TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
+    TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
+    TG = glm::scale(TG, glm::vec3(1, 1, 1));
+    TG = glm::translate(TG, -test->findCenter());
+
+    std::cout << "created TG for the model" << std::endl;
+    ModelInstance* testInstance = new ModelInstance();
+    testInstance->setResource(test);
+    testInstance->setTG(TG);
+
+
+
+    std::cout << "set TG to the model" << std::endl;
+
+//    glm::mat4 TG2(1.0);
+//    TG2 = glm::translate(TG2, glm::vec3(0.0, 0.0, -3.0));
+//    TG2 = glm::rotate(TG2, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
+//    TG2 = glm::scale(TG2, glm::vec3(1, 1, 1));
+//    TG2 = glm::translate(TG2, -test2->findCenter());
+//    test2->setTG(TG2);
+
+
+    addModel(testInstance);
+    //addModel(test2);
+    std::cout << "Added model to the list" << std::endl;
+
+    radius = test->findRadius();
+    std::cout << "radius: " << radius << std::endl;
+    setlightPosition();
+
+
+    glm::vec3 obs = glm::vec3(0,0, radius + 4);
+    std::cout << "OBS: (" << obs.x << ", " << obs.y << ", " << obs. z<< ")" << std::endl;
+    glm::vec3 vrp = glm::vec3(0,0,0);
+    std::cout << "VRP: (" << vrp.x << ", " << vrp.y << ", " << vrp. z<< ")" << std::endl;
+
+    float distance = glm::distance(obs, vrp);
+    std::cout << "Distance: " << distance << std::endl;
+    float fov = 2 * glm::degrees(glm::asin(radius/distance));
+    std::cout << "FOV: " << fov << std::endl;
+
+    camera.init(obs, vrp, fov, 1);
+    std::cout << "Initiated Camera" << std::endl;
+    camera.setType(camera.cameraType::PERSPECTIVE);
+    std::cout << "Set Camera type" << std::endl;
+}
