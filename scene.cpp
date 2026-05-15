@@ -205,7 +205,7 @@ void Scene::initAsModelViewer(std::string path)
 
     glm::mat4 TG(1.0);
     TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
-    TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
+    //TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
     TG = glm::scale(TG, glm::vec3(1, 1, 1));
     TG = glm::translate(TG, -test->findCenter());
 
