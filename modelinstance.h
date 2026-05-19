@@ -9,6 +9,7 @@ public:
     ModelResource* resource;
     ModelResource* getResource();
     void setTG(glm::mat4 TG);
+    glm::mat4 getTG() const;
     void setResource(ModelResource* _resource);
     void render();
     void createModelTransform(glm::vec3 targetPosition, float idealHeight, glm::vec3 rotationAxis, float degrees);

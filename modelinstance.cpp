@@ -16,6 +16,11 @@ void ModelInstance::setTG(glm::mat4 _TG)
     TG = _TG;
 }
 
+glm::mat4 ModelInstance::getTG() const
+{
+    return TG;
+}
+
 void ModelInstance::render()
 {
     resource->render(TG);
