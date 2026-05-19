@@ -22,6 +22,7 @@ public:
     void
     init(bool scene),
     initAsModelViewer(std::string path = "models/ember.obj"),
+    initAsSceneViewer(),
     update(),
     render(),
     moveCameraForward(float dist),

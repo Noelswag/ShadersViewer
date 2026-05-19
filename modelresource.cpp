@@ -1,4 +1,6 @@
 #include "modelresource.h"
+#include <QMessageBox>
+#include <iostream>
 
 ModelResource::ModelResource(std::string _path)
 {
@@ -54,7 +56,7 @@ void ModelResource::loadShaders()
     if (!QFile::exists(fragPath.c_str()))
     {
         std::string errorMessage = "ERROR: El fitxer " + fragPath + " no existeix als recursos!";
-
+        QMessageBox::critical(nullptr, "Shader Error", QString::fromStdString(errorMessage));
         qCritical() << errorMessage.c_str();
         return;
     }
@@ -62,7 +64,7 @@ void ModelResource::loadShaders()
     if (!QFile::exists(vertPath.c_str()))
     {
         std::string errorMessage = "ERROR: El fitxer " + vertPath + " no existeix als recursos!";
-
+        QMessageBox::critical(nullptr, "Shader Error", QString::fromStdString(errorMessage));
         qCritical() << errorMessage.c_str();
         return;
     }
@@ -70,23 +72,22 @@ void ModelResource::loadShaders()
 
     if (!program.addShaderFromSourceFile(QOpenGLShader::Vertex, vertPath.c_str()))
     {
-
         qCritical() << "Error en Vertex Shader:" << program.log();
-
+        QMessageBox::critical(nullptr, "Shader Error", "Failed to compile " + QString::fromStdString(vertPath) + ":\n" + program.log());
     }
     std::cout << "added vertex shader" << std::endl;
 
     if (!program.addShaderFromSourceFile(QOpenGLShader::Fragment, fragPath.c_str()))
     {
         qCritical() << "Error en Fragment Shader:" << program.log();
+        QMessageBox::critical(nullptr, "Shader Error", "Failed to compile " + QString::fromStdString(fragPath) + ":\n" + program.log());
     }
     std::cout << "added fragment shader" << std::endl;
 
     if (!program.link())
     {
-
         qCritical() << "Error enllaçant el programa:" << program.log();
-
+        QMessageBox::critical(nullptr, "Shader Error", "Failed to link model shader program!\n" + program.log());
     }
     std::cout << "linked program" << std::endl;
 

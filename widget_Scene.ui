@@ -95,9 +95,33 @@
       </spacer>
      </item>
      <item>
-      <widget class="QCheckBox" name="checkBox">
+      <widget class="QRadioButton" name="radioButton">
        <property name="text">
-        <string>Bump</string>
+        <string>Normals</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QRadioButton" name="radioButton_2">
+       <property name="text">
+        <string>Position/depth</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QRadioButton" name="radioButton_3">
+       <property name="text">
+        <string>Albedo</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QRadioButton" name="radioButton_4">
+       <property name="text">
+        <string>Full</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
        </property>
       </widget>
      </item>
@@ -123,6 +147,12 @@
    <class>MyGLWidgetScene</class>
    <extends>QOpenGLWidget</extends>
    <header>myglwidgetscene.h</header>
+   <slots>
+    <slot>changeMode1()</slot>
+    <slot>changeMode2()</slot>
+    <slot>changeMode3()</slot>
+    <slot>changeMode4()</slot>
+   </slots>
   </customwidget>
  </customwidgets>
  <resources/>
@@ -140,6 +170,70 @@
     <hint type="destinationlabel">
      <x>523</x>
      <y>321</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>radioButton</sender>
+   <signal>clicked()</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>changeMode1()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>684</x>
+     <y>127</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>573</x>
+     <y>123</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>radioButton_2</sender>
+   <signal>clicked()</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>changeMode2()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>714</x>
+     <y>161</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>563</x>
+     <y>161</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>radioButton_3</sender>
+   <signal>clicked()</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>changeMode3()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>704</x>
+     <y>194</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>573</x>
+     <y>198</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>radioButton_4</sender>
+   <signal>clicked()</signal>
+   <receiver>openGLWidget</receiver>
+   <slot>changeMode4()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>698</x>
+     <y>216</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>617</x>
+     <y>235</y>
     </hint>
    </hints>
   </connection>

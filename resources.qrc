@@ -6,5 +6,9 @@
         <file>fragment_sphere_Exam.frag</file>
         <file>model.frag</file>
         <file>model.vert</file>
+        <file>gbuffer.frag</file>
+        <file>gbuffer.vert</file>
+        <file>deferred_light.frag</file>
+        <file>deferred_light.vert</file>
     </qresource>
 </RCC>
