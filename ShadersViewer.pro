@@ -53,10 +53,14 @@ RESOURCES += \
     resources.qrc
 
 DISTFILES += \
+    deferred_light.frag \
+    deferred_light.vert \
     fragment.frag \
     fragmentIDI.frag \
     fragment_sphere.frag \
     fragment_sphere_Exam.frag \
+    gbuffer.frag \
+    gbuffer.vert \
     model.frag \
     model.vert \
     vertex.vert \
