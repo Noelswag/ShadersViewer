@@ -134,7 +134,7 @@ void Scene::initAsModelViewer(std::string path)
 
     glm::mat4 TG(1.0);
     TG = glm::translate(TG, glm::vec3(0.0, 0.0, 0.0));
-    //TG = glm::rotate(TG, -(float)M_PI/2, glm::vec3(1.0,0.0,0.0));
+    //TG = glm::rotate(TG, (float)M_PI/2, glm::vec3(1.0,0.0,0.0));
     TG = glm::scale(TG, glm::vec3(1, 1, 1));
     TG = glm::translate(TG, -test->findCenter());
 
@@ -183,15 +183,20 @@ void Scene::initAsModelViewer(std::string path)
 void Scene::initAsSceneViewer()
 {
     std::cout << "entering init" << std::endl;
+    lightPosition = glm::vec3(0.0f, 4.0f, 0.0f);
 
     ModelResource* test1 = new ModelResource("models/ember.obj");
     addResource(test1);
-    ModelResource* test2 = new ModelResource("models/graf_wall.obj");
-    addResource(test2);
+    ModelResource* lamp = new ModelResource("models/Lamp.obj");
+    addResource(lamp);
+
+    ModelResource* brickWall = new ModelResource("models/BrickWall.obj");
+    addResource(brickWall);
     std::cout << "created models" << std::endl;
 
     test1->init("gbuffer.vert", "gbuffer.frag");
-    test2->init("gbuffer.vert", "gbuffer.frag");
+    lamp->init("gbuffer.vert", "gbuffer.frag");
+    brickWall->init("gbuffer.vert", "gbuffer.frag");
     std::cout << "initialised models" << std::endl;
 
     glm::mat4 TG1_1(1.0);
@@ -208,10 +213,10 @@ void Scene::initAsSceneViewer()
 
 
     glm::mat4 TG2_1(1.0);
-    TG2_1 = glm::translate(TG2_1, glm::vec3(.0, 0.0, 0.0));
+    TG2_1 = glm::translate(TG2_1, glm::vec3(0.0, 0.0, 0.0));
     //TG1 = glm::rotate(TG1, -(float)M_PI, glm::vec3(0.0,1.0,0.0));
     TG2_1 = glm::scale(TG2_1, glm::vec3(0.5, 0.5, 0.5));
-    TG2_1 = glm::translate(TG2_1, -test2->findCenter());
+    TG2_1 = glm::translate(TG2_1, -lamp->findCenter());
 
 
     std::cout << "created TG for the instances" << std::endl;
@@ -222,28 +227,57 @@ void Scene::initAsSceneViewer()
     ModelInstance* testInstance1_2 = new ModelInstance();
     testInstance1_2->setResource(test1);
 
-    ModelInstance* testInstance2_1 = new ModelInstance();
-    testInstance2_1->setResource(test2);
+    ModelInstance* lampCeiling = new ModelInstance();
+    lampCeiling->setResource(lamp);
+
+    ModelInstance* brickWallFloor = new ModelInstance();
+    brickWallFloor->setResource(brickWall);
+    ModelInstance* brickWallCeiling = new ModelInstance();
+    brickWallCeiling->setResource(brickWall);
+    ModelInstance* brickWallLeft = new ModelInstance();
+    brickWallLeft->setResource(brickWall);
+    ModelInstance* brickWallRight = new ModelInstance();
+    brickWallRight->setResource(brickWall);
+    ModelInstance* brickWallBack = new ModelInstance();
+    brickWallBack->setResource(brickWall);
+    ModelInstance* brickWallFront = new ModelInstance();
+    brickWallFront->setResource(brickWall);
     std::cout << "created instances of the models" << std::endl;
 
     //testInstance1_1->setTG(TG1_1);
     testInstance1_1->createModelTransform(glm::vec3(1.0, 0.0, 0.0), 1.0, glm::vec3(0, 1, 0), 0);
     testInstance1_2->createModelTransform(glm::vec3(-3.0, -2.0, 0.0), 1.0, glm::vec3(0, 1, 0), 0);
-    testInstance2_1->setTG(TG2_1);
+    lampCeiling->createModelTransform(glm::vec3(0.0f, 4.0f, 0.0f), 2.0f, glm::vec3(0, 1, 0), 0);
+
+    brickWallFloor->createModelTransform(glm::vec3(0.0, -5.0, 0.0), 10, glm::vec3(0, 1, 0), 0);
+    brickWallCeiling->createModelTransform(glm::vec3(0.0, 5.0, 0.0), 10, glm::vec3(1, 0, 0), 180);
+    brickWallLeft->createModelTransform(glm::vec3(-5.0, 0.0, 0.0), 10, glm::vec3(0, 0, 1), 90);
+    brickWallRight->createModelTransform(glm::vec3(5.0, 0.0, 0.0), 10, glm::vec3(0, 0, 1), -90);
+    brickWallBack->createModelTransform(glm::vec3(0.0, 0.0, 5.0), 10, glm::vec3(1, 0, 0), 90);
+    brickWallFront->createModelTransform(glm::vec3(0.0, 0.0, -5.0), 10, glm::vec3(1, 0, 0), -90);
+
     std::cout << "set TGs to the instances" << std::endl;
 
     addModel(testInstance1_1);
     addModel(testInstance1_2);
-    addModel(testInstance2_1);
+    addModel(lampCeiling);
+    addModel(brickWallFloor);
+    addModel(brickWallCeiling);
+    addModel(brickWallLeft);
+    addModel(brickWallRight);
+    addModel(brickWallBack);
+    addModel(brickWallFront);
+
 
 
     std::cout << "added instances to the list" << std::endl;
 
-    glm::vec3 obs = glm::vec3(0,0,4);
+    glm::vec3 obs = glm::vec3(0.0f, 3.0f, 4.5f);
 
-    glm::vec3 vrp = glm::vec3(0,0,0);
+    glm::vec3 vrp = glm::vec3(0.0f, -1.5f, -5.0f);
 
-    camera.init(obs, vrp, 45, 1);
+    camera.init(obs, vrp, 80.0f, 1);
+    camera.initialvrp = glm::vec3(0.0f, vrp.y, 0.0f);
     std::cout << "Initiated Camera" << std::endl;
     camera.setType(camera.cameraType::PERSPECTIVE);
     std::cout << "Set Camera type" << std::endl;

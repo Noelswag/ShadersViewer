@@ -21,7 +21,7 @@ public:
     void toggleNormalMap(bool use);
     void
     init(bool scene),
-    initAsModelViewer(std::string path = "models/ember.obj"),
+    initAsModelViewer(std::string path = "models/Shen.obj"),
     initAsSceneViewer(),
     update(),
     render(),

@@ -74,6 +74,12 @@ private:
     glm::vec3 lightPosition;
     glm::vec3 lightColors;
 
+    float fogDensity = 0.04f;
+    float beamBrightness = 0.18f;
+    float spotlightBrightness = 1.0f;
+    float ambientBrightness = 1.0f;
+    float spotlightAngle = 20.0f;
+
     Model model;
     Scene scene;
 
@@ -91,6 +97,11 @@ public slots:
     void changeLightG(int G);
     void changeLightB(int B);
     //void toggleTexture(bool check);
+    void changeFogDensity(int x);
+    void changeBeamBrightness(int x);
+    void changeSpotlightBrightness(int x);
+    void changeAmbientBrightness(int x);
+    void changeSpotlightAngle(int x);
 
 
 

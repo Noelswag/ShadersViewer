@@ -80,7 +80,23 @@ void MyGLWidgetScene::paintGL()
 
         glm::vec4 lightPosView = scene.camera.getViewMatrix() * glm::vec4(scene.lightPosition, 1.0f);
         lightingPassProgram->setUniformValue("lightPos", lightPosView.x, lightPosView.y, lightPosView.z);
+
+        glm::vec4 lightDirWorld = glm::vec4(0.0f, -1.0f, 0.0f, 0.0f);
+        glm::vec4 lightDirView = scene.camera.getViewMatrix() * lightDirWorld;
+        lightingPassProgram->setUniformValue("lightDir", lightDirView.x, lightDirView.y, lightDirView.z);
+
         lightingPassProgram->setUniformValue("mode", currentMode);
+        lightingPassProgram->setUniformValue("extinction", fogDensity);
+        lightingPassProgram->setUniformValue("scatteringFactor", beamBrightness);
+        lightingPassProgram->setUniformValue("spotlightBrightness", spotlightBrightness);
+        lightingPassProgram->setUniformValue("ambientBrightness", ambientBrightness);
+
+        float outerCutoffVal = cos(glm::radians(spotlightAngle));
+        float innerAngle = spotlightAngle - 5.0f;
+        if (innerAngle < 0.0f) innerAngle = 0.0f;
+        float cutoffVal = cos(glm::radians(innerAngle));
+        lightingPassProgram->setUniformValue("cutoff", cutoffVal);
+        lightingPassProgram->setUniformValue("outerCutoff", outerCutoffVal);
 
         glDisable(GL_DEPTH_TEST);
         renderQuad();
@@ -488,4 +504,39 @@ void MyGLWidgetScene::renderQuad()
     glBindVertexArray(quadVAO);
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     glBindVertexArray(0);
+}
+
+void MyGLWidgetScene::changeFogDensity(int x)
+{
+    makeCurrent();
+    fogDensity = (float)x / 500.0f; // Slider [0..100] -> [0.0..0.2]
+    update();
+}
+
+void MyGLWidgetScene::changeBeamBrightness(int x)
+{
+    makeCurrent();
+    beamBrightness = (float)x / 100.0f; // Slider [0..100] -> [0.0..1.0]
+    update();
+}
+
+void MyGLWidgetScene::changeSpotlightBrightness(int x)
+{
+    makeCurrent();
+    spotlightBrightness = (float)x / 33.33f; // Slider [0..100] -> [0.0..3.0]
+    update();
+}
+
+void MyGLWidgetScene::changeAmbientBrightness(int x)
+{
+    makeCurrent();
+    ambientBrightness = (float)x / 100.0f; // Slider [0..100] -> [0.0..1.0]
+    update();
+}
+
+void MyGLWidgetScene::changeSpotlightAngle(int x)
+{
+    makeCurrent();
+    spotlightAngle = (float)x; // Slider value represents degrees directly!
+    update();
 }
